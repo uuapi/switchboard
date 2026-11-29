@@ -16,13 +16,30 @@ android {
         versionName = "0.4.1"
     }
 
+    signingConfigs {
+        create("ci") {
+            // CI 里由 signing-center 下发的密钥库经环境变量注入；本地不受影响
+            val ksPath = System.getenv("SWITCHBOARD_KEYSTORE")
+            if (!ksPath.isNullOrEmpty()) {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("SWITCHBOARD_STORE_PASS") ?: ""
+                keyAlias = System.getenv("SWITCHBOARD_KEY_ALIAS") ?: ""
+                keyPassword = System.getenv("SWITCHBOARD_KEY_PASS") ?: ""
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // 用 debug 签名，产物可直接安装；正式分发时替换为自己的 keystore
-            signingConfig = signingConfigs.getByName("debug")
+            // 有 CI 密钥库时用它（跨构建稳定签名），否则退回 debug 签名兜底
+            signingConfig = if (System.getenv("SWITCHBOARD_KEYSTORE") != null) {
+                signingConfigs.getByName("ci")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 
