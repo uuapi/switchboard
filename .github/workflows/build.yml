@@ -50,8 +50,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           TAG="${GITHUB_REF_NAME}"
-          awk -v pat="^## \\[$TAG\\]" '
-            $0 ~ pat {f=1; print; next}
+          # index() 而非正则匹配：awk -v 会把 [...] 当字符类，导致永不命中
+          awk -v tag="$TAG" '
+            index($0, "## [" tag "]") == 1 {f=1; print; next}
             f && /^## \[/ {exit}
             f {print}
           ' CHANGELOG.md > RELEASE_NOTES.md
