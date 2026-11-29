@@ -22,6 +22,7 @@ android {
             val ksPath = System.getenv("SWITCHBOARD_KEYSTORE")
             if (!ksPath.isNullOrEmpty()) {
                 storeFile = file(ksPath)
+                storeType = "PKCS12"
                 storePassword = System.getenv("SWITCHBOARD_STORE_PASS") ?: ""
                 keyAlias = System.getenv("SWITCHBOARD_KEY_ALIAS") ?: ""
                 keyPassword = System.getenv("SWITCHBOARD_KEY_PASS") ?: ""
