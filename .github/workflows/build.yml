@@ -35,7 +35,7 @@ jobs:
           JWT=$(curl -sS "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=uuapi-signing" \
             -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             | python3 -c "import sys,json;print(json.load(sys.stdin)['value'])")
-          curl -sS --fail -H "Authorization: Bearer $JWT" "$WORKER_URL" > "$RUNNER_TEMP/creds.json"
+          curl -sS --fail -X POST -H "Authorization: Bearer $JWT" "$WORKER_URL" > "$RUNNER_TEMP/creds.json"
           {
             echo "SWITCHBOARD_KEYSTORE_B64=$(jq -r .keystore_base64 "$RUNNER_TEMP/creds.json")"
             echo "SWITCHBOARD_KEY_ALIAS=$(jq -r .alias "$RUNNER_TEMP/creds.json")"
