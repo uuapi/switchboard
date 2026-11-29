@@ -36,14 +36,17 @@ jobs:
             -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             | python3 -c "import sys,json;print(json.load(sys.stdin)['value'])")
           curl -sS --fail -X POST -H "Authorization: Bearer $JWT" "$WORKER_URL" > "$RUNNER_TEMP/creds.json"
-          {
-            echo "SWITCHBOARD_KEYSTORE_B64=$(jq -r .keystore_base64 "$RUNNER_TEMP/creds.json")"
-            echo "SWITCHBOARD_KEY_ALIAS=$(jq -r .alias "$RUNNER_TEMP/creds.json")"
-            PW=$(jq -r .password "$RUNNER_TEMP/creds.json")
-            echo "::add-mask::$PW"
-            echo "SWITCHBOARD_STORE_PASS=$PW"
-            echo "SWITCHBOARD_KEY_PASS=$PW"
-          } >> "$GITHUB_ENV"
+          # 注意：ubuntu runner 镜像已移除预装 jq，这里用 python3 解析
+          python3 - "$RUNNER_TEMP/creds.json" <<'EOF' >> "$GITHUB_ENV"
+import json, sys
+creds = json.load(open(sys.argv[1]))
+print(f"SWITCHBOARD_KEYSTORE_B64={creds['keystore_base64']}")
+print(f"SWITCHBOARD_KEY_ALIAS={creds['alias']}")
+pw = creds['password']
+print(f"::add-mask::{pw}")
+print(f"SWITCHBOARD_STORE_PASS={pw}")
+print(f"SWITCHBOARD_KEY_PASS={pw}")
+EOF
 
       - name: Prepare keystore file
         if: steps.fetchcreds.outcome == 'success'
