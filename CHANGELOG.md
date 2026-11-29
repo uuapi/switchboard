@@ -2,6 +2,11 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [v0.4.3] — 首个稳定签名版本
+
+从本版本起，Release APK 全部使用专用发布密钥库（uuapi-signing-center）签名，
+跨构建签名一致——覆盖安装不再需要卸载重装。发布页正文附带签名证书指纹可自行核对。
+
 ## [v0.4.2] — 稳定签名
 
 ### 变更
