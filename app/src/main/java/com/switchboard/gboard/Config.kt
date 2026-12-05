@@ -167,11 +167,8 @@ object Config {
     val emojiAlphaEnabled get() = bool("emoji_alpha_enabled", true)
     val passwordKeyboardEnabled get() = bool("password_keyboard_enabled", false)
     val punctuationEnabled get() = bool("punctuation_enabled", true)
-    val toolbarEnabled get() = bool("toolbar_enabled", false)
     val glossEnabled get() = bool("gloss_enabled", false)
     val shuangpinEnabled get() = bool("shuangpin_enabled", false)
-    val rgbEnabled get() = bool("rgb_enabled", false)
-    val startupToast get() = bool("startup_toast", false)
     val verboseLog get() = bool("verbose_log", false)
 
     // Flag 引擎预设组
@@ -209,21 +206,6 @@ object Config {
     val shuangpinLetterSize get() = int("shuangpin_letter_size", 0) // 0 = 不改
     val shuangpinSemicolon get() = bool("shuangpin_semicolon", false)
     val emojiSuggestEnabled get() = bool("emoji_suggest_enabled", false)
-
-    // 工具栏扩展
-    val shotCaptureEnabled get() = bool("shot_capture_enabled", false)
-    val shotToClipboard get() = bool("shot_to_clipboard", false)
-
-    // RGB 扩展
-    val rgbEffect get() = str("rgb_effect", "ripple")
-    val rgbWaveSpeed get() = int("rgb_wave_speed", 100) // 百分比
-    val rgbTrailEnabled get() = bool("rgb_trail_enabled", false)
-    val rgbTurboEnabled get() = bool("rgb_turbo_enabled", false)
-    val rgbKeyFlowEnabled get() = bool("rgb_key_flow_enabled", false)
-    val rgbKeyBorderOnly get() = bool("rgb_key_border_only", false)
-    val rgbKeyFlowSpeed get() = int("rgb_key_flow_speed", 100)
-    val rgbColorPrimary get() = str("rgb_color_primary", "#00FFF5")
-    val rgbColorSecondary get() = str("rgb_color_secondary", "#FF00AA")
 
     // 译词扩展
     val glossBanner get() = bool("gloss_banner", false)

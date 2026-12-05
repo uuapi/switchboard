@@ -11,7 +11,6 @@ import androidx.compose.material.icons.filled.GTranslate
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
@@ -64,7 +63,6 @@ object SettingsModel {
     val sections: List<Section> = listOf(
         Section(title = R.string.sec_general, icon = Icons.Filled.Tune, items = listOf(
             Item.Switch("verbose_log", R.string.verbose_log_t, R.string.verbose_log_d),
-            Item.Switch("startup_toast", R.string.startup_toast_t, R.string.startup_toast_d),
         )),
         Section(title = R.string.sec_clipboard, icon = Icons.Filled.ContentPaste, items = listOf(
             Item.Switch("clipboard_enabled", R.string.clipboard_enabled_t, R.string.clipboard_enabled_d, true),
@@ -106,13 +104,6 @@ object SettingsModel {
             Item.Switch("password_keyboard_enabled", R.string.password_keyboard_t, R.string.password_keyboard_d),
             Item.Switch("punctuation_enabled", R.string.punctuation_t, R.string.punctuation_d, true),
         )),
-        Section(title = R.string.sec_toolbar, icon = Icons.Filled.Widgets, items = listOf(
-            Item.Switch("toolbar_enabled", R.string.toolbar_t, R.string.toolbar_d),
-            Item.Text("toolbar_text_1", R.string.toolbar_text1_t, R.string.toolbar_text1_d),
-            Item.Text("toolbar_text_2", R.string.toolbar_text2_t, R.string.toolbar_text2_d),
-            Item.Switch("shot_capture_enabled", R.string.shot_capture_t, R.string.shot_capture_d),
-            Item.Switch("shot_to_clipboard", R.string.shot_to_clipboard_t, R.string.shot_to_clipboard_d),
-        )),
         Section(title = R.string.sec_gloss, icon = Icons.Filled.GTranslate, items = listOf(
             Item.Switch("gloss_enabled", R.string.gloss_t, R.string.gloss_d),
             Item.Text("gloss_target_lang", R.string.gloss_target_t, R.string.gloss_target_d, "zh"),
@@ -129,27 +120,6 @@ object SettingsModel {
             Item.Switch("emoji_suggest_enabled", R.string.emoji_suggest_t, R.string.emoji_suggest_d),
         )),
         Section(title = R.string.sec_misc, icon = Icons.Filled.Extension, items = listOf(
-            Item.Switch("rgb_enabled", R.string.rgb_t, R.string.rgb_d),
-            Item.Choice("rgb_effect", R.string.rgb_effect_t, listOf(
-                "ripple" to R.string.rgb_effect_ripple,
-                "water" to R.string.rgb_effect_water,
-                "neon" to R.string.rgb_effect_neon,
-                "supernova" to R.string.rgb_effect_supernova,
-                "magma" to R.string.rgb_effect_magma,
-                "sonic" to R.string.rgb_effect_sonic,
-                "blackhole" to R.string.rgb_effect_blackhole,
-                "rain" to R.string.rgb_effect_rain,
-                "chroma" to R.string.rgb_effect_chroma,
-            ), "ripple"),
-            Item.Num("rgb_wave_speed", R.string.rgb_wave_speed_t, R.string.rgb_wave_speed_d, 100),
-            Item.Switch("rgb_trail_enabled", R.string.rgb_trail_t, R.string.rgb_trail_d),
-            Item.Switch("rgb_turbo_enabled", R.string.rgb_turbo_t, R.string.rgb_turbo_d),
-            Item.Switch("rgb_key_flow_enabled", R.string.rgb_key_flow_t, R.string.rgb_key_flow_d),
-            Item.Switch("rgb_key_border_only", R.string.rgb_border_t, R.string.rgb_border_d),
-            Item.Num("rgb_key_flow_speed", R.string.rgb_key_speed_t, R.string.rgb_key_speed_d, 100),
-            Item.Switch("rgb_glow_enabled", R.string.rgb_glow_t, R.string.rgb_glow_d, true),
-            Item.Text("rgb_color_primary", R.string.rgb_color1_t, 0, "#00FFF5"),
-            Item.Text("rgb_color_secondary", R.string.rgb_color2_t, 0, "#FF00AA"),
             Item.Text("user_glossary", R.string.user_glossary_t, R.string.user_glossary_d, "", multiline = true),
         )),
     )

@@ -28,12 +28,11 @@ class SwitchboardModule : XposedModule() {
         MLog.init(this)
         // 模块自身 APK 路径（读 assets/dicts 词典用）
         moduleApkPath = runCatching { moduleApplicationInfo.sourceDir }.getOrNull()
-        // 所有 Gboard 进程都安装（hook 按进程幂等）；
-        // 仅首进程做 Toast 等用户可感操作
+        // 所有 Gboard 进程都安装（hook 按进程幂等）
         if (!param.isFirstPackage) {
             MLog.d("Entry", "non-first package: ${param.packageName} (installing hooks anyway)")
         }
-        FeatureHub.install(this, param.defaultClassLoader, param.isFirstPackage)
+        FeatureHub.install(this, param.defaultClassLoader)
     }
 
     companion object {

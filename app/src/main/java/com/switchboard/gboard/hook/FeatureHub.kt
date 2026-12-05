@@ -11,12 +11,12 @@ import io.github.libxposed.api.XposedModule
 object FeatureHub {
     const val GBOARD_PACKAGE = Config.GBOARD_PACKAGE
 
-    fun install(module: XposedModule, cl: ClassLoader, isFirstPackage: Boolean = true) {
+    fun install(module: XposedModule, cl: ClassLoader) {
         MLog.i("Hub", "install begin, gboard=${cl.loadClass("android.app.Application") != null}")
         Config.bind(module)
 
-        // Application.attach / onCreate：拿 Context + 启动提示（仅首进程）
-        safe("app") { AppHooks.install(module, cl, isFirstPackage) }
+        // Application.attach：拿 Context
+        safe("app") { AppHooks.install(module, cl) }
 
         safe("flag") { if (Config.flagEngineEnabled) FlagEngine.install(module, cl) }
         safe("clipboard") { if (Config.clipboardEnabled) ClipboardHook.install(module, cl) }
@@ -26,8 +26,6 @@ object FeatureHub {
         safe("punctuation") { if (Config.punctuationEnabled) PunctuationHook.install(module, cl) }
         safe("shuangpin") { if (Config.shuangpinEnabled) ShuangpinHook.install(module, cl) }
         safe("gloss") { if (Config.glossEnabled) GlossHook.install(module, cl) }
-        safe("toolbar") { if (Config.toolbarEnabled) ToolbarHook.install(module, cl) }
-        safe("rgb") { if (Config.rgbEnabled) RgbHook.install(module, cl) }
 
         MLog.i("Hub", "install end")
     }

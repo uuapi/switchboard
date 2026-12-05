@@ -2,20 +2,12 @@
 <resources>
     <string name="app_name">Switchboard</string>
     <string name="app_desc">Flip every switch on Gboard</string>
-    <string name="xposed_desc">Все переключатели Gboard в ваших руках — разблокировка буфера, подмена флагов, AMOLED-чёрный, полная клавиатура в полях пароля, полуширинная пунктуация на 9-клавишной, подсказки шуанпинь, офлайн-перевод, тулбар, RGB-эффекты</string>
+    <string name="xposed_desc">Все переключатели Gboard в ваших руках — разблокировка буфера, подмена флагов, AMOLED-чёрный, полная клавиатура в полях пароля, полуширинная пунктуация на 9-клавишной, подсказки шуанпинь, офлайн-перевод</string>
 
     <string name="service_bound_ok">Служба LSPosed подключена</string>
     <string name="service_bound_fail">Служба LSPosed не подключена. Сначала включите Switchboard в LSPosed.</string>
     <string name="scope_missing">, ⚠ Gboard ещё не в скоупе</string>
     <string name="scope_included">, Gboard уже в скоупе ✓</string>
-    <string name="scope_request">Запросить скоуп Gboard</string>
-    <string name="scope_request_ok">Запрос отправлен. Подтвердите в LSPosed.</string>
-    <string name="scope_request_fail">Ошибка запроса: %1$s</string>
-    <string name="force_stop_gboard">Принудительно остановить Gboard (root)</string>
-    <string name="force_stop_ok">Gboard остановлен</string>
-    <string name="force_stop_fail">Не удалось (нет root?). Проверьте скоуп в LSPosed вручную.</string>
-    <string name="restore_theme">Вернуть стандартную тему Gboard (root)</string>
-    <string name="restore_theme_ok">Стандартная тема восстановлена, Gboard остановлен</string>
     <string name="act_export">Экспорт настроек (в буфер обмена)</string>
     <string name="act_import">Импорт настроек (из буфера обмена)</string>
     <string name="act_export_ok">Настройки скопированы (%1$d шт.)</string>
@@ -34,7 +26,6 @@
     <string name="sec_flags">Разблокировка функций (flags)</string>
     <string name="sec_appearance">Внешний вид</string>
     <string name="sec_input">Ввод</string>
-    <string name="sec_toolbar">Тулбар</string>
     <string name="sec_gloss">Перевод кандидатов</string>
     <string name="sec_shuangpin">Подсказки шуанпинь</string>
     <string name="sec_misc">Прочее</string>
@@ -44,8 +35,6 @@
 
     <string name="verbose_log_t">Подробный лог</string>
     <string name="verbose_log_d">Отладочные логи: logcat -s Switchboard</string>
-    <string name="startup_toast_t">Тост о внедрении</string>
-    <string name="startup_toast_d">Короткое уведомление при старте Gboard</string>
 
     <string name="clipboard_enabled_t">Улучшение буфера обмена</string>
     <string name="clipboard_enabled_d">Снять лимиты размера и срока хранения истории</string>
@@ -109,17 +98,6 @@
     <string name="punctuation_t">Полуширинная пунктуация на 9-клав.</string>
     <string name="punctuation_d">Цифровая страница: ，。 → , . и клавиши + − × ÷</string>
 
-    <string name="toolbar_t">Тулбар клавиатуры</string>
-    <string name="toolbar_d">Хранилище / вставка / выделить всё / режим выделения / курсор / отмена</string>
-    <string name="toolbar_text1_t">Текст-шорткат 1</string>
-    <string name="toolbar_text1_d">Вставляется кнопкой ⭐</string>
-    <string name="toolbar_text2_t">Текст-шорткат 2</string>
-    <string name="toolbar_text2_d">Вставляется кнопкой ⭐⭐</string>
-    <string name="shot_capture_t">Сбор скриншотов</string>
-    <string name="shot_capture_d">Следит за папкой Screenshots в хранилище</string>
-    <string name="shot_to_clipboard_t">Скриншоты в буфер</string>
-    <string name="shot_to_clipboard_d">Также копировать скриншоты в буфер</string>
-
     <string name="gloss_t">Перевод кандидатов</string>
     <string name="gloss_d">Перевод под кандидатами (офлайн-словари)</string>
     <string name="gloss_target_t">Целевой язык</string>
@@ -144,34 +122,6 @@
     <string name="emoji_suggest_t">Гибкие эмодзи-подсказки</string>
     <string name="emoji_suggest_d">Встроенный словарь пиньинь → эмодзи при вводе</string>
 
-    <string name="rgb_t">RGB-эффекты (эксп.)</string>
-    <string name="rgb_d">Заметная нагрузка на производительность</string>
-    <string name="rgb_effect_t">Эффект</string>
-    <string name="rgb_effect_ripple">Рябь</string>
-    <string name="rgb_effect_water">Капли воды</string>
-    <string name="rgb_effect_neon">Неоновая молния</string>
-    <string name="rgb_effect_supernova">Сверхновая</string>
-    <string name="rgb_effect_magma">Магма</string>
-    <string name="rgb_effect_sonic">Звуковая волна</string>
-    <string name="rgb_effect_blackhole">Чёрная дыра</string>
-    <string name="rgb_effect_rain">Дождь</string>
-    <string name="rgb_effect_chroma">Razer chroma</string>
-    <string name="rgb_wave_speed_t">Скорость %</string>
-    <string name="rgb_wave_speed_d">30-200</string>
-    <string name="rgb_trail_t">Неоновый след</string>
-    <string name="rgb_trail_d">Неоновый след при свайпе</string>
-    <string name="rgb_turbo_t">Перегрев WPM</string>
-    <string name="rgb_turbo_d">Эффекты усиливаются при быстром вводе</string>
-    <string name="rgb_key_flow_t">Поток по кейкапам</string>
-    <string name="rgb_key_flow_d">Световая полоса проходит по клавишам</string>
-    <string name="rgb_border_t">Только контур</string>
-    <string name="rgb_border_d">Светятся только контуры клавиш</string>
-    <string name="rgb_key_speed_t">Скорость потока %</string>
-    <string name="rgb_key_speed_d">20-300</string>
-    <string name="rgb_glow_t">RGB-подсветка</string>
-    <string name="rgb_glow_d">Дышащая подсветка у основания</string>
-    <string name="rgb_color1_t">RGB основной</string>
-    <string name="rgb_color2_t">RGB дополнительный</string>
     <string name="user_glossary_t">Свой глоссарий (TSV)</string>
     <string name="user_glossary_d">Строка: слово&lt;TAB&gt;перевод, перекрывает встроенный</string>
 
@@ -188,7 +138,7 @@
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">Копировать</string>
     <string name="act_copied">Скопировано</string>
-    <string name="credit_note">Switchboard объединяет GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / Gboard+ / shuangpin-hints / RGB-studio · 100% локально</string>
+    <string name="credit_note">Switchboard объединяет GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints · 100% локально</string>
     <string name="chip_all">Все</string>
     <string name="chip_service">Сервис</string>
     <string name="chip_scope">Скоуп</string>

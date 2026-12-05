@@ -2,20 +2,12 @@
 <resources>
     <string name="app_name">Switchboard</string>
     <string name="app_desc">Make Gboard Great Again</string>
-    <string name="xposed_desc">Flip every switch on Gboard — clipboard unlock, flag overrides, AMOLED black, full keyboard in password fields, 9-key halfwidth punctuation, shuangpin hints, offline gloss, toolbar, RGB effects</string>
+    <string name="xposed_desc">Flip every switch on Gboard — clipboard unlock, flag overrides, AMOLED black, full keyboard in password fields, 9-key halfwidth punctuation, shuangpin hints, offline gloss</string>
 
     <string name="service_bound_ok">Connected to LSPosed service</string>
     <string name="service_bound_fail">LSPosed service not connected. Enable Switchboard in LSPosed first.</string>
     <string name="scope_missing">, ⚠ Gboard scope not granted yet</string>
     <string name="scope_included">, Gboard already in scope ✓</string>
-    <string name="scope_request">Request Gboard scope</string>
-    <string name="scope_request_ok">Scope request sent. Confirm it in LSPosed.</string>
-    <string name="scope_request_fail">Request failed: %1$s</string>
-    <string name="force_stop_gboard">Force stop Gboard (root)</string>
-    <string name="force_stop_ok">Gboard force-stopped</string>
-    <string name="force_stop_fail">Failed (root unavailable?). Restart scope in LSPosed manually.</string>
-    <string name="restore_theme">Restore stock Gboard theme (root)</string>
-    <string name="restore_theme_ok">Stock theme restored, Gboard stopped</string>
     <string name="act_export">Export config (copy to clipboard)</string>
     <string name="act_import">Import config (paste from clipboard)</string>
     <string name="act_export_ok">Config copied to clipboard (%1$d items)</string>
@@ -34,7 +26,6 @@
     <string name="sec_flags">Feature unlock (flags)</string>
     <string name="sec_appearance">Appearance</string>
     <string name="sec_input">Input</string>
-    <string name="sec_toolbar">Toolbar</string>
     <string name="sec_gloss">Candidate gloss</string>
     <string name="sec_shuangpin">Shuangpin hints</string>
     <string name="sec_misc">Misc</string>
@@ -44,8 +35,6 @@
 
     <string name="verbose_log_t">Verbose logging</string>
     <string name="verbose_log_d">Debug logs via logcat -s Switchboard</string>
-    <string name="startup_toast_t">Injection toast</string>
-    <string name="startup_toast_d">Brief toast when Gboard starts</string>
 
     <string name="clipboard_enabled_t">Enable clipboard tweaks</string>
     <string name="clipboard_enabled_d">Unlock history size and retention limits</string>
@@ -109,17 +98,6 @@
     <string name="punctuation_t">9-key halfwidth punctuation</string>
     <string name="punctuation_d">Digit page: ，。 → , . and + − × ÷ keys</string>
 
-    <string name="toolbar_t">Keyboard toolbar</string>
-    <string name="toolbar_d">Vault / paste / select / selection mode / cursor / undo</string>
-    <string name="toolbar_text1_t">Text shortcut 1</string>
-    <string name="toolbar_text1_d">Inserted by the ⭐ button</string>
-    <string name="toolbar_text2_t">Text shortcut 2</string>
-    <string name="toolbar_text2_d">Inserted by the ⭐⭐ button</string>
-    <string name="shot_capture_t">Screenshot capture</string>
-    <string name="shot_capture_d">Watch Screenshots folders into the vault</string>
-    <string name="shot_to_clipboard_t">Screenshots to clipboard</string>
-    <string name="shot_to_clipboard_d">Also copy captured screenshots to clipboard</string>
-
     <string name="gloss_t">Candidate gloss</string>
     <string name="gloss_d">Show translations under candidates (offline dictionaries)</string>
     <string name="gloss_target_t">Target language</string>
@@ -144,34 +122,6 @@
     <string name="emoji_suggest_t">Flexible emoji suggestions</string>
     <string name="emoji_suggest_d">Builtin pinyin → emoji lexicon while composing</string>
 
-    <string name="rgb_t">RGB effects (experimental)</string>
-    <string name="rgb_d">Noticeable performance cost</string>
-    <string name="rgb_effect_t">RGB effect</string>
-    <string name="rgb_effect_ripple">Ripple</string>
-    <string name="rgb_effect_water">Water drops</string>
-    <string name="rgb_effect_neon">Neon lightning</string>
-    <string name="rgb_effect_supernova">Supernova</string>
-    <string name="rgb_effect_magma">Molten magma</string>
-    <string name="rgb_effect_sonic">Sonic wave</string>
-    <string name="rgb_effect_blackhole">Black hole</string>
-    <string name="rgb_effect_rain">Ambient rain</string>
-    <string name="rgb_effect_chroma">Razer chroma</string>
-    <string name="rgb_wave_speed_t">Effect speed %</string>
-    <string name="rgb_wave_speed_d">30-200</string>
-    <string name="rgb_trail_t">Glide trail</string>
-    <string name="rgb_trail_d">Neon laser trail while swiping</string>
-    <string name="rgb_turbo_t">WPM overheat</string>
-    <string name="rgb_turbo_d">Effects intensify when typing fast</string>
-    <string name="rgb_key_flow_t">Keycap flow</string>
-    <string name="rgb_key_flow_d">Light band sweeps across keycaps</string>
-    <string name="rgb_border_t">Keycap border only</string>
-    <string name="rgb_border_d">Flow lights only keycap outlines</string>
-    <string name="rgb_key_speed_t">Flow speed %</string>
-    <string name="rgb_key_speed_d">20-300</string>
-    <string name="rgb_glow_t">RGB underglow</string>
-    <string name="rgb_glow_d">Breathing glow at the keyboard base</string>
-    <string name="rgb_color1_t">RGB primary</string>
-    <string name="rgb_color2_t">RGB secondary</string>
     <string name="user_glossary_t">User glossary (TSV)</string>
     <string name="user_glossary_d">Each line: word&lt;TAB&gt;gloss, overrides builtin</string>
 
@@ -188,7 +138,7 @@
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">Copy</string>
     <string name="act_copied">Copied</string>
-    <string name="credit_note">Switchboard integrates GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / Gboard+ / shuangpin-hints / RGB-studio · 100% local</string>
+    <string name="credit_note">Switchboard integrates GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints · 100% local</string>
     <string name="chip_all">All</string>
     <string name="chip_service">Service</string>
     <string name="chip_scope">Scope</string>

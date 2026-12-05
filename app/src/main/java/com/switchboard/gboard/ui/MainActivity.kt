@@ -43,7 +43,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -55,7 +54,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.switchboard.gboard.Config
 import com.switchboard.gboard.R
-import com.switchboard.gboard.hook.ThemeInstaller
 import io.github.libxposed.service.XposedService
 import io.github.libxposed.service.XposedServiceHelper
 import androidx.compose.foundation.layout.Row
@@ -99,9 +97,6 @@ class MainActivity : ComponentActivity() {
                     },
                     onExport = { exportConfig() },
                     onImport = { importConfig() },
-                    onRequestScope = { requestScope() },
-                    onForceStop = { forceStop() },
-                    onRestoreTheme = { restoreTheme() },
                     onImportGlossary = { importGlossary() },
                 )
             }
@@ -223,40 +218,6 @@ class MainActivity : ComponentActivity() {
         }.onFailure { toast(getString(R.string.act_import_fail, it.message ?: "error")) }
     }
 
-    private fun requestScope() {
-        val s = service ?: run { toast(getString(R.string.service_bound_fail)); return }
-        runCatching {
-            s.requestScope(listOf(Config.GBOARD_PACKAGE), object : XposedService.OnScopeEventListener {
-                override fun onScopeRequestApproved(approved: MutableList<String>) {
-                    runOnUiThread { toast(getString(R.string.scope_request_ok)) }
-                }
-
-                override fun onScopeRequestFailed(message: String) {
-                    runOnUiThread { toast(getString(R.string.scope_request_fail, message)) }
-                }
-            })
-        }.onFailure { toast(getString(R.string.scope_request_fail, it.message ?: "error")) }
-    }
-
-    private fun forceStop() {
-        Thread {
-            val ok = runCatching {
-                val p = Runtime.getRuntime().exec(
-                    arrayOf("su", "-c", "am force-stop ${Config.GBOARD_PACKAGE}")
-                )
-                p.waitFor() == 0
-            }.getOrDefault(false)
-            runOnUiThread { toast(getString(if (ok) R.string.force_stop_ok else R.string.force_stop_fail)) }
-        }.start()
-    }
-
-    private fun restoreTheme() {
-        Thread {
-            val err = ThemeInstaller.restoreDefaultTheme()
-            runOnUiThread { toast(err ?: getString(R.string.restore_theme_ok)) }
-        }.start()
-    }
-
     private fun importGlossary() {
         runCatching {
             glossaryPicker.launch(arrayOf("text/*", "application/octet-stream"))
@@ -289,9 +250,6 @@ private fun SwitchboardApp(
     onBindValue: (String, Any?) -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
-    onRequestScope: () -> Unit,
-    onForceStop: () -> Unit,
-    onRestoreTheme: () -> Unit,
     onImportGlossary: () -> Unit,
 ) {
     var tab by remember { mutableIntStateOf(0) }
@@ -373,19 +331,6 @@ private fun SwitchboardApp(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.import_glossary)) },
                             onClick = { onImportGlossary(); menuOpen = false },
-                        )
-                        HorizontalDivider()
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.scope_request)) },
-                            onClick = { onRequestScope(); menuOpen = false },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.force_stop_gboard)) },
-                            onClick = { onForceStop(); menuOpen = false },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.restore_theme)) },
-                            onClick = { onRestoreTheme(); menuOpen = false },
                         )
                     }
                 }

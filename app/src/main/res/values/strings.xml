@@ -2,21 +2,13 @@
 <resources>
     <string name="app_name">Switchboard</string>
     <string name="app_desc">Flip every switch on Gboard</string>
-    <string name="xposed_desc">Flip every switch on Gboard — 剪贴板解锁、Flag 覆写、AMOLED 纯黑、密码框全键盘、九键半角标点、双拼提示、离线译词、工具栏、RGB 灯效</string>
+    <string name="xposed_desc">Flip every switch on Gboard — 剪贴板解锁、Flag 覆写、AMOLED 纯黑、密码框全键盘、九键半角标点、双拼提示、离线译词</string>
 
     <!-- 状态 / 动作 -->
     <string name="service_bound_ok">已连接 LSPosed 服务</string>
     <string name="service_bound_fail">未连接 LSPosed 服务，请确认已在 LSPosed 中启用本模块</string>
     <string name="scope_missing">，⚠ 尚未勾选 Gboard 作用域</string>
     <string name="scope_included">，作用域已包含 Gboard ✓</string>
-    <string name="scope_request">请求 Gboard 作用域</string>
-    <string name="scope_request_ok">作用域请求已发送，请在 LSPosed 中确认</string>
-    <string name="scope_request_fail">请求失败：%1$s</string>
-    <string name="force_stop_gboard">强停 Gboard（需 root）</string>
-    <string name="force_stop_ok">已强停 Gboard</string>
-    <string name="force_stop_fail">强停失败（可能没有 root），请到 LSPosed 手动重启作用域</string>
-    <string name="restore_theme">恢复 Gboard 原厂主题 (root)</string>
-    <string name="restore_theme_ok">已恢复原厂主题并强停 Gboard</string>
     <string name="act_export">导出配置（复制到剪贴板）</string>
     <string name="act_import">导入配置（从剪贴板粘贴）</string>
     <string name="act_export_ok">配置已复制到剪贴板（%1$d 项）</string>
@@ -36,7 +28,6 @@
     <string name="sec_flags">功能解锁（Flag 覆写）</string>
     <string name="sec_appearance">外观</string>
     <string name="sec_input">输入</string>
-    <string name="sec_toolbar">工具栏</string>
     <string name="sec_gloss">候选词译词</string>
     <string name="sec_shuangpin">双拼提示</string>
     <string name="sec_misc">其他</string>
@@ -47,8 +38,6 @@
     <!-- 通用 -->
     <string name="verbose_log_t">详细日志</string>
     <string name="verbose_log_d">输出调试日志到 logcat -s Switchboard</string>
-    <string name="startup_toast_t">注入提示</string>
-    <string name="startup_toast_d">Gboard 启动时短暂提示 Switchboard 已注入</string>
 
     <!-- 剪贴板 -->
     <string name="clipboard_enabled_t">启用剪贴板增强</string>
@@ -116,18 +105,6 @@
     <string name="punctuation_t">九键半角标点</string>
     <string name="punctuation_d">中文九键数字页逗号/句号输出半角并显示 +−×÷</string>
 
-    <!-- 工具栏 -->
-    <string name="toolbar_t">键盘工具栏</string>
-    <string name="toolbar_d">剪贴板保险库/粘贴/全选/选择模式/光标/撤销</string>
-    <string name="toolbar_text1_t">文本快捷 1</string>
-    <string name="toolbar_text1_d">⭐ 按钮插入的文本</string>
-    <string name="toolbar_text2_t">文本快捷 2</string>
-    <string name="toolbar_text2_d">⭐⭐ 按钮插入的文本</string>
-    <string name="shot_capture_t">截图自动入库</string>
-    <string name="shot_capture_d">监视 Screenshots 目录新截图进保险库</string>
-    <string name="shot_to_clipboard_t">截图推入剪贴板</string>
-    <string name="shot_to_clipboard_d">入库同时复制到系统剪贴板</string>
-
     <!-- 译词 -->
     <string name="gloss_t">候选词译词</string>
     <string name="gloss_d">候选词下方叠加目标语言释义（纯离线词典）</string>
@@ -155,34 +132,6 @@
     <string name="emoji_suggest_d">拼音输入时按内置词库显示 emoji 候选</string>
 
     <!-- 其他 -->
-    <string name="rgb_t">RGB 灯效 (实验)</string>
-    <string name="rgb_d">性能开销较大</string>
-    <string name="rgb_effect_t">RGB 特效</string>
-    <string name="rgb_effect_ripple">波纹</string>
-    <string name="rgb_effect_water">流体水滴</string>
-    <string name="rgb_effect_neon">霓虹闪电</string>
-    <string name="rgb_effect_supernova">超新星</string>
-    <string name="rgb_effect_magma">熔岩余烬</string>
-    <string name="rgb_effect_sonic">声波</string>
-    <string name="rgb_effect_blackhole">黑洞</string>
-    <string name="rgb_effect_rain">环境雨滴</string>
-    <string name="rgb_effect_chroma">雷蛇彩虹</string>
-    <string name="rgb_wave_speed_t">特效速度 %</string>
-    <string name="rgb_wave_speed_d">30-200</string>
-    <string name="rgb_trail_t">滑行轨迹</string>
-    <string name="rgb_trail_d">滑动打字霓虹尾迹</string>
-    <string name="rgb_turbo_t">WPM 过热</string>
-    <string name="rgb_turbo_d">打字加速时特效增强</string>
-    <string name="rgb_key_flow_t">键帽流光</string>
-    <string name="rgb_key_flow_d">光带扫过键帽</string>
-    <string name="rgb_border_t">仅键帽描边</string>
-    <string name="rgb_border_d">流光只亮键帽边框</string>
-    <string name="rgb_key_speed_t">流光速度 %</string>
-    <string name="rgb_key_speed_d">20-300</string>
-    <string name="rgb_glow_t">RGB 底光</string>
-    <string name="rgb_glow_d">键盘底部呼吸光带</string>
-    <string name="rgb_color1_t">RGB 主色</string>
-    <string name="rgb_color2_t">RGB 副色</string>
     <string name="user_glossary_t">用户词表 (TSV)</string>
     <string name="user_glossary_d">每行: 词条&lt;TAB&gt;译文，优先于内置词典</string>
 
@@ -200,7 +149,7 @@
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">复制</string>
     <string name="act_copied">已复制</string>
-    <string name="credit_note">Switchboard 整合自 GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / Gboard+ / shuangpin-hints / RGB-studio · 100% 本地</string>
+    <string name="credit_note">Switchboard 整合自 GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints · 100% 本地</string>
     <string name="chip_all">全部</string>
     <string name="chip_service">服务</string>
     <string name="chip_scope">作用域</string>

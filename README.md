@@ -46,7 +46,7 @@ Gboard 是 Android 上最强的输入法之一，但大量能力被 Google 的�
    `MODE_WORLD_READABLE` / chmod / 多通道兜底的补丁式跨进程通信[^1]
 2. **100% 本地** —— 不申请 INTERNET 权限、不依赖任何云端引擎；需要外部服务的功能
    （云端 ASR 换源、在线翻译）刻意不整合
-3. **一切皆开关** —— 设置页 70+ 项全部独立可关，默认值保守
+3. **一切皆开关** —— 设置页 40+ 项全部独立可关，默认值保守
 
 ## 功能全景
 
@@ -59,20 +59,18 @@ Gboard 是 Android 上最强的输入法之一，但大量能力被 Google 的�
 | 🎨 **外观** | 候选栏 emoji 100% 不透明 | `AutoCenterScaleTextView#onDraw` | [FuckGboard](#参考文献) |
 | ⌨️ **输入** | 密码框显示完整全键盘 | before 阶段改写 `EditorInfo.inputType` | [ForceGboardInputType](#参考文献) |
 | ⌨️ **输入** | 中文九键数字页半角标点（`，。`→`,.`、标点栏→`+ − × ÷`，键面同步） | 键盘状态位 + `commitText` 双路拦截 + 键面标签改写 | [gboardtweak](#参考文献) |
-| 🧰 **工具栏** | 剪贴板保险库（文本+图片）/ 粘贴 / 全选 / **选择模式** / 光标导航 / 撤销（环形缓冲+摇一摇）/ 文本快捷 / 截图自动入库 / Auto Expand 接管 | `setInputView` 注入 + `InputConnection` 包装 + SQLite | [Gboard+](#参考文献) |
 | 🌐 **译词** | 候选词下方叠加译文（12 组离线词典、构词回退、DP 分词组合、语法修正、用户词表导入） | `SoftKeyDef` 签名匹配 + 纯离线词典管线 + 绘制 | [gboard-gloss](#参考文献) |
 | 🔤 **双拼** | 键帽声/韵母提示（6 方案、动态提示、主字母隐藏/字号、分号键、emoji 联想） | `SoftKeyView` overlay + composing 跟踪 | [shuangpin-hints](#参考文献) [fcitx/libime](#参考文献) |
-| ✨ **灯效** | 9 种 RGB 特效 + 键帽流光（可仅描边）+ 滑行轨迹 + WPM 过热 + 底光 + root 恢复原厂主题 | Canvas overlay + 键帽矩形扫描 | [gboard-RGB-studio](#参考文献) |
-| ⚙️ **工具** | 一键请求作用域 / 强停 Gboard / 注入提示 | libxposed `requestScope`[^1] | — |
 
 > 每一行都是一个独立开关，默认值保守（高风险项默认关闭）。
+> v0.5.0 起移除了工具栏、RGB 灯效与工具入口（作用域请求 / 强停 / 恢复主题），详见 [CHANGELOG](CHANGELOG.md)。
 
 ## 架构设计
 
 ```mermaid
 flowchart LR
     subgraph APP["📱 Switchboard 设置 App"]
-        UI["设置界面<br/>70+ 独立开关"]
+        UI["设置界面<br/>40+ 独立开关"]
     end
 
     subgraph LP["🧩 LSPosed 框架"]
@@ -90,14 +88,12 @@ flowchart LR
         P["⌨️ PunctuationHook"]
         S["🔤 ShuangpinHook"]
         G["🌐 GlossHook"]
-        T["🧰 ToolbarHook"]
-        R["✨ RgbHook"]
     end
 
     UI -->|"写配置"| SVC
     SVC -->|"推送"| M
     M --> RT --> H
-    H --> F & C & A & I & P & S & G & T & R
+    H --> F & C & A & I & P & S & G
 ```
 
 **配置通道**：App 侧经 `XposedServiceHelper` 写入框架托管的 remote preferences，
@@ -127,7 +123,7 @@ flag 名从混淆对象的 `a` 字段读取（失败沿继承链找首个 String
 | 层级 | 手段 | 采用者 |
 |---|---|---|
 | 动态定位 | DexKit 字符串特征 + versionCode 缓存 | Flag 引擎、剪贴板、保存时长 |
-| 只用稳定 API | 仅 hook 框架层（`InputMethodService` / `TypedArray` / `EditorInfo`） | AMOLED、密码框键盘、工具栏、RGB |
+| 只用稳定 API | 仅 hook 框架层（`InputMethodService` / `TypedArray` / `EditorInfo`） | AMOLED、密码框键盘 |
 | 多版本候选表 | 混淆类名按版本枚举 + `LatinPrimeKeyboard` 静态字段扫描兜底 | FuckGboard 路线 flag 类 |
 
 任一子系统失效只影响自身（`FeatureHub` 独立 try/catch），不影响其余功能。
@@ -192,8 +188,8 @@ CI（`build.yml`）在每次 push 时跑单测 + 双构建，打 `v*` tag 自动
 - libxposed API 102 以本地 jar 形式编译（`app/libs/`，Maven 上 `interface:102` AAR 元数据要求
   尚未公开发布的 SDK 37，参照上游 libxposed 模块的做法直接对 jar 编译）
 
-**安装**：APK → LSPosed 启用 → 打开 Switchboard 点「请求 Gboard 作用域」（API 102 `requestScope`）
-→ 强停 Gboard → 设置页按需开关。
+**安装**：APK → 在 LSPosed 中启用并勾选 Gboard 作用域 → 设置页按需开关
+→ 从最近任务划掉 Gboard（或重启设备）使配置生效。
 
 ## 常见问题
 
@@ -216,7 +212,7 @@ CI（`build.yml`）在每次 push 时跑单测 + 双构建，打 `v*` tag 自动
 
 <details>
 <summary>多进程会重复 hook 吗？</summary>
-不会。hook 按进程幂等安装，用户可感操作（Toast）仅限首进程。
+不会。hook 按进程幂等安装，重复注入会直接命中已安装的 hook。
 </details>
 
 ## 参考文献
@@ -226,7 +222,7 @@ Switchboard 站在以下项目的肩膀上，特此致谢：
 | # | 项目 | 用途 |
 |---|---|---|
 | [1] | [LSPosed/LSPosed](https://github.com/LSPosed/LSPosed) | 运行框架 |
-| [2] | [libxposed/api](https://github.com/libxposed/api) · [libxposed/service](https://github.com/libxposed/service) | 新 API 102 / remote preferences / `requestScope` |
+| [2] | [libxposed/api](https://github.com/libxposed/api) · [libxposed/service](https://github.com/libxposed/service) | 新 API 102 / remote preferences |
 | [3] | [LuckyPray/DexKit](https://github.com/LuckyPray/DexKit) | 运行时 DEX 特征定位 |
 | [4] | [chenyue404/GboardHook](https://github.com/chenyue404/GboardHook) ★142 | 剪贴板限制解除思路、DexKit 查询与缓存策略 |
 | [5] | [NawafCode/KeyFlux](https://github.com/NawafCode/KeyFlux) | flag 预设全表、敏感剪贴板规则、设置页注入思路 |
@@ -235,9 +231,9 @@ Switchboard 站在以下项目的肩膀上，特此致谢：
 | [8] | [kooritea/ForceGboardInputType](https://github.com/kooritea/ForceGboardInputType) | `EditorInfo` 输入类型改写规则 |
 | [9] | [RibosomeK/gboardtweak](https://github.com/RibosomeK/gboardtweak) | 九键数字页状态位、commitText 双路拦截、键面改写 |
 | [10] | [ziyuw-Plank/gboard-gloss](https://github.com/ziyuw-Plank/gboard-gloss) | 词典资产与离线翻译管线、`SoftKeyDef` 签名匹配、横幅 |
-| [11] | [kvmy666/Gboard (Gboard+)](https://github.com/kvmy666/Gboard) | 工具栏/保险库/撤销/光标、纯框架层 hook 范式 |
+| [11] | [kvmy666/Gboard (Gboard+)](https://github.com/kvmy666/Gboard) | 工具栏/保险库/撤销/光标思路（该子系统已于 v0.5.0 移除，保留致谢） |
 | [12] | [rikumi/gboard-shuangpin-hints](https://github.com/rikumi/gboard-shuangpin-hints) (LGPL-2.1) | 双拼方案引擎、`HintDrawable` 绘制、DeferredHooks 思路 |
-| [13] | [m4mental/gboard-RGB-studio](https://github.com/m4mental/gboard-RGB-studio) | 灯效/键帽流光/恢复主题思路 |
+| [13] | [m4mental/gboard-RGB-studio](https://github.com/m4mental/gboard-RGB-studio) | 灯效/键帽流光/恢复主题思路（该子系统已于 v0.5.0 移除，保留致谢） |
 | [14] | [fcitx/libime](https://github.com/fcitx/libime) (LGPL-2.1) | 双拼方案数据（`shuangpindata.h`） |
 | [15] | CC-CEDICT · JMdict · FreeDict | 离线词典数据源（经 gboard-gloss 预处理） |
 
