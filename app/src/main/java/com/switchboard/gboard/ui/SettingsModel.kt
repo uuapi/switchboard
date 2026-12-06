@@ -41,14 +41,6 @@ sealed interface Item {
         val def: String = "",
         val multiline: Boolean = false,
     ) : Item
-
-    data class Choice(
-        override val key: String,
-        @StringRes override val title: Int,
-        val options: List<Pair<String, Int>>,
-        val def: String,
-        @StringRes override val desc: Int = 0,
-    ) : Item
 }
 
 data class Section(
@@ -74,13 +66,7 @@ object SettingsModel {
             Item.Switch("flag_ai", R.string.flag_ai_t, R.string.flag_ai_d),
             Item.Switch("flag_grammar", R.string.flag_grammar_t, R.string.flag_grammar_d),
             Item.Switch("flag_writing_tools", R.string.flag_writing_tools_t, R.string.flag_writing_tools_d),
-            Item.Switch("flag_writing_tools_v2", R.string.flag_writing_tools_v2_t, R.string.flag_writing_tools_v2_d),
             Item.Switch("flag_all_keyboards", R.string.flag_all_keyboards_t, R.string.flag_all_keyboards_d, true),
-            Item.Choice("writing_backend", R.string.writing_backend_t, listOf(
-                "cloud" to R.string.backend_cloud,
-                "aicore" to R.string.backend_aicore,
-                "astrea" to R.string.backend_astrea,
-            ), "astrea"),
             Item.Switch("flag_multilingual", R.string.flag_multilingual_t, R.string.flag_multilingual_d),
             Item.Switch("flag_floating", R.string.flag_floating_t, R.string.flag_floating_d),
             Item.Switch("flag_emoji_kitchen", R.string.flag_emoji_kitchen_t, R.string.flag_emoji_kitchen_d),
@@ -103,14 +89,12 @@ object SettingsModel {
         Section(title = R.string.sec_input, icon = Icons.Filled.Keyboard, items = listOf(
             Item.Switch("password_keyboard_enabled", R.string.password_keyboard_t, R.string.password_keyboard_d),
             Item.Switch("nocaps_enabled", R.string.nocaps_t, R.string.nocaps_d),
-            Item.Switch("punctuation_enabled", R.string.punctuation_t, R.string.punctuation_d),
         )),
         Section(title = R.string.sec_gloss, icon = Icons.Filled.GTranslate, items = listOf(
             Item.Switch("gloss_enabled", R.string.gloss_t, R.string.gloss_d),
             Item.Text("gloss_target_lang", R.string.gloss_target_t, R.string.gloss_target_d, "zh"),
             Item.Num("gloss_size", R.string.gloss_size_t, R.string.gloss_size_d, 11),
             Item.Switch("gloss_banner", R.string.gloss_banner_t, R.string.gloss_banner_d),
-            Item.Text("user_glossary", R.string.user_glossary_t, R.string.user_glossary_d, "", multiline = true),
         )),
         Section(title = R.string.sec_shuangpin, icon = Icons.Filled.Abc, items = listOf(
             Item.Switch("shuangpin_enabled", R.string.shuangpin_t, R.string.shuangpin_d),

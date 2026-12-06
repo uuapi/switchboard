@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -79,10 +78,6 @@ class MainActivity : ComponentActivity() {
     private var service by mutableStateOf<XposedService?>(null)
     private val values = mutableStateMapOf<String, Any?>()
 
-    private val glossaryPicker = registerForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri -> uri?.let { readGlossary(it) } }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         bindService()
@@ -97,7 +92,6 @@ class MainActivity : ComponentActivity() {
                     },
                     onExport = { exportConfig() },
                     onImport = { importConfig() },
-                    onImportGlossary = { importGlossary() },
                 )
             }
         }
@@ -160,8 +154,6 @@ class MainActivity : ComponentActivity() {
             else cacheObj.opt(item.key) as? Int ?: item.def
             is Item.Text -> if (live && prefs.contains(item.key)) prefs.getString(item.key, item.def) ?: item.def
             else cacheObj.opt(item.key) as? String ?: item.def
-            is Item.Choice -> if (live && prefs.contains(item.key)) prefs.getString(item.key, item.def) ?: item.def
-            else cacheObj.opt(item.key) as? String ?: item.def
         }
     }
 
@@ -218,7 +210,6 @@ class MainActivity : ComponentActivity() {
                     is Item.Switch -> write(item.key, obj.getBoolean(item.key))
                     is Item.Num -> write(item.key, obj.getInt(item.key))
                     is Item.Text -> write(item.key, obj.getString(item.key))
-                    is Item.Choice -> write(item.key, obj.getString(item.key))
                 }
                 n++
             }
@@ -226,23 +217,6 @@ class MainActivity : ComponentActivity() {
             toast(getString(R.string.act_import_ok, n))
         }.onFailure { toast(getString(R.string.act_import_fail, it.message ?: "error")) }
     }
-
-    private fun importGlossary() {
-        runCatching {
-            glossaryPicker.launch(arrayOf("text/*", "application/octet-stream"))
-        }.onFailure { toast(it.message ?: "error") }
-    }
-
-    private fun readGlossary(uri: android.net.Uri) {
-        runCatching {
-            contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
-        }.getOrNull()?.let { text ->
-            write("user_glossary", text)
-            values["user_glossary"] = text
-            toast(getString(R.string.import_glossary_ok, text.lines().size))
-        } ?: toast(getString(R.string.import_glossary_fail))
-    }
-
     private fun clipboard(text: String) {
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("switchboard_config", text))
@@ -259,7 +233,6 @@ private fun SwitchboardApp(
     onBindValue: (String, Any?) -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
-    onImportGlossary: () -> Unit,
 ) {
     var tab by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
@@ -336,10 +309,6 @@ private fun SwitchboardApp(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.act_import)) },
                             onClick = { onImport(); menuOpen = false },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.import_glossary)) },
-                            onClick = { onImportGlossary(); menuOpen = false },
                         )
                     }
                 }

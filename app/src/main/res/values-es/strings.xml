@@ -14,9 +14,6 @@
     <string name="act_import_ok">%1$d elementos importados. Fuerza la detención de Gboard para aplicar.</string>
     <string name="act_import_fail">Error al importar: %1$s</string>
     <string name="clipboard_empty">El portapapeles está vacío</string>
-    <string name="import_glossary">Importar glosario de usuario (TSV)</string>
-    <string name="import_glossary_ok">Glosario importado (%1$d líneas). Fuerza la detención de Gboard para aplicar.</string>
-    <string name="import_glossary_fail">Error de lectura</string>
     <string name="search_hint">Buscar funciones / interruptores</string>
     <string name="needs_restart">Fuerza la detención de Gboard tras cambiar algo</string>
     <string name="restart_note">v%1$s · libxposed API 102 · fuerza la detención de Gboard tras cambiar algo</string>
@@ -51,14 +48,8 @@
     <string name="flag_grammar_d">grammar checker / proofread en el dispositivo</string>
     <string name="flag_writing_tools_t">Writing Tools</string>
     <string name="flag_writing_tools_d">Escritura IA exclusiva de Pixel</string>
-    <string name="flag_writing_tools_v2_t">Writing Tools V2</string>
-    <string name="flag_writing_tools_v2_d">Prompts predefinidos / My Style (requiere el anterior)</string>
     <string name="flag_all_keyboards_t">Writing Tools en todos los idiomas</string>
     <string name="flag_all_keyboards_d">Etiquetas de idioma comodín</string>
-    <string name="writing_backend_t">Backend de inferencia IA</string>
-    <string name="backend_cloud">Nube (servidor de Gboard)</string>
-    <string name="backend_aicore">Gemini Nano en el dispositivo</string>
-    <string name="backend_astrea">Inferencia privada Astrea (recomendado)</string>
     <string name="flag_multilingual_t">Escritura multilingüe</string>
     <string name="flag_multilingual_d">Mezcla idiomas sin cambiar de teclado</string>
     <string name="flag_floating_t">Teclado flotante</string>
@@ -97,8 +88,6 @@
     <string name="password_keyboard_d">⚠ Riesgo: Gboard podría registrar contraseñas</string>
     <string name="nocaps_t">Sin mayúsculas automáticas</string>
     <string name="nocaps_d">Las correcciones y predicciones dejan de añadir mayúsculas que no escribiste (tu Shift no se toca)</string>
-    <string name="punctuation_t">Puntuación semifinal en 9 teclas</string>
-    <string name="punctuation_d">Página numérica: ，。 → , . y teclas + − × ÷</string>
 
     <string name="gloss_t">Glosa de candidatos</string>
     <string name="gloss_d">Traducción bajo los candidatos (diccionarios sin conexión)</string>
@@ -122,8 +111,6 @@
     <string name="shuangpin_semicolon_t">Tecla punto y coma</string>
     <string name="shuangpin_semicolon_d">Botón ; flotante (para esquema MS)</string>
 
-    <string name="user_glossary_t">Glosario propio (TSV)</string>
-    <string name="user_glossary_d">Cada línea: palabra&lt;TAB&gt;glosa, anula el integrado</string>
 
     <string name="diag_service_t">Servicio LSPosed</string>
     <string name="diag_scope_t">Ámbito de Gboard</string>

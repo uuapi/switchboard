@@ -2,6 +2,27 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [v0.7.0] — 移除九键标点链路、用户词表与写作后端选项
+
+三项在"大多数 Gboard 版本 / 大多数用户"前提下收益不足的功能。
+
+### 移除
+- **九键半角标点整条链路**（`PunctuationHook` / `KeyboardStateTracker` / `ImeState` /
+  `MathSymbols` / `KeyLabelHooks`，约 600 行）：依赖 `Keyboard#cF`、`#cz`、`#F` 与 `aekp.q`
+  四个 18.5.4 专有混淆名，16.6.3 与 17.8.3-beta 实测全缺 → 对绝大多数用户是死代码
+- **用户词表导入**（`user_glossary` 设置项 + 溢出菜单「导入用户词表」+ 文件选择器 +
+  `Glossary.loadGlossary` 的 userTsv 通道）：手动导入 TSV 门槛高，内置 393 行领域词表仍保留
+- **写作工具 V2**（11 条 flag 组 + 开关）与 **AI 推理后端三选**：后端固定为 Astrea（原默认），
+  端侧证明 / 混合推理保持关闭
+- `Item.Choice` 设置类型及其渲染/导入分支（已无使用方）
+
+### 变更
+- 设置项 42 → 38（开关 33 → 31）；Flag 预设 18 组 324 条 → **17 组 313 条**
+- 文案 5 语言各 131 → 118 条
+- `compat-test/scan.py` 锚点精简到 6 条（移除九键标点与 emoji 提亮相关），`compat-report.json` 同步
+- 单测：`PunctuationAndSafetyTest` → `ClipboardSafetyTest`（只保留敏感信息规则）
+- 版本号 0.6.2(15) → 0.7.0(16)，`module.prop` 与 `update.json` 同步
+
 ## [v0.6.2] — 精简：只留大多数场景真能用上的功能
 
 按"大多数 Gboard 版本上都真能生效"的标准做减法。

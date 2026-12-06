@@ -1,51 +1,16 @@
 package com.switchboard.gboard
 
 import com.switchboard.gboard.hook.ClipboardHook
-import com.switchboard.gboard.hook.MathSymbols
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class PunctuationAndSafetyTest {
+/**
+ * 剪贴板敏感信息判定（KeyFlux 规则）：验证码 / 卡号 / 关键词要拦，正常内容要放行。
+ * hook 侧靠「只检查 String 列」避开时间戳误判，这里守住规则本身。
+ */
+class ClipboardSafetyTest {
 
-    // ---------- 九键标点：运算符映射 ----------
-    @Test
-    fun `operator map covers digit page punctuation`() {
-        assertEquals("+", MathSymbols.transform("？"))
-        assertEquals("-", MathSymbols.transform("！"))
-        assertEquals("×", MathSymbols.transform("……"))
-        assertEquals("÷", MathSymbols.transform("～"))
-    }
-
-    @Test
-    fun `halfwidth variants map too`() {
-        assertEquals("+", MathSymbols.transform("?"))
-        assertEquals("-", MathSymbols.transform("!"))
-        assertEquals("×", MathSymbols.transform("…"))
-        assertEquals("÷", MathSymbols.transform("~"))
-    }
-
-    @Test
-    fun `normal text untouched`() {
-        assertNull(MathSymbols.transform("hello"))
-        assertNull(MathSymbols.transform("，"))
-    }
-
-    @Test
-    fun `key label mappings take precedence`() {
-        MathSymbols.setReplaceMappings(mapOf("，" to ","))
-        try {
-            assertEquals(",", MathSymbols.transform("，"))
-        } finally {
-            MathSymbols.clearReplaceMappings()
-        }
-        // 清除后回到静态表
-        assertNull(MathSymbols.transform("，"))
-    }
-
-    // ---------- 剪贴板敏感信息判定 ----------
     @Test
     fun `otp codes blocked`() {
         assertTrue(ClipboardHook.isSensitiveText("123456"))

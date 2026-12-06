@@ -16,9 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -26,7 +24,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -209,7 +206,6 @@ private fun SettingRow(item: Item, values: Map<String, Any?>, onWrite: (String, 
         is Item.Switch -> SwitchRow(item, values, onWrite)
         is Item.Num -> NumRow(item, values, onWrite)
         is Item.Text -> TextRow(item, values, onWrite)
-        is Item.Choice -> ChoiceRow(item, values, onWrite)
     }
 }
 
@@ -346,67 +342,6 @@ private fun TextRow(item: Item.Text, values: Map<String, Any?>, onWrite: (String
         )
     }
 }
-
-@Composable
-private fun ChoiceRow(item: Item.Choice, values: Map<String, Any?>, onWrite: (String, Any?) -> Unit) {
-    val current = (values[item.key] as? String) ?: item.def
-    var open by remember { mutableStateOf(false) }
-    val label = item.options.firstOrNull { it.first == current }?.second ?: item.options.first().second
-
-    RowCard {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(item.title), style = MaterialTheme.typography.bodyLarge)
-                if (item.desc != 0) {
-                    Text(
-                        stringResource(item.desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            Spacer(Modifier.width(12.dp))
-            TextButton(onClick = { open = true }) { Text(stringResource(label)) }
-        }
-    }
-    if (open) {
-        AlertDialog(
-            onDismissRequest = { open = false },
-            title = { Text(stringResource(item.title)) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    item.options.forEach { (value, labelRes) ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            RadioButton(
-                                selected = value == current,
-                                onClick = {
-                                    onWrite(item.key, value)
-                                    open = false
-                                },
-                            )
-                            Text(stringResource(labelRes))
-                        }
-                    }
-                }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { open = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
-        )
-    }
-}
-
 @Composable
 private fun EditDialog(
     title: String,

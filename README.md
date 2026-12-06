@@ -54,12 +54,11 @@ Gboard 是 Android 上最强的输入法之一，但大量能力被 Google 的�
 |---|---|---|---|
 | 📋 **剪贴板** | 历史条数 / 保存天数解除限制 | DexKit 定位 → 改写 `ContentProvider#query` | [GboardHook](#参考文献) [KeyFlux](#参考文献) |
 | 📋 **剪贴板** | 敏感信息保护（OTP / 卡号 / 密码框内容不入历史） | `insert` 拦截 + 输入框类型判定 | [KeyFlux](#参考文献) |
-| 🚩 **Flag 引擎** | 300+ 服务端灰度开关预设 / 18 组（AI 写作 / Rambler 语音 / 语音听写 / 多语言 / Emoji Kitchen / 表情与贴纸 / 预测与纠错 / 编辑与工具栏 / 禁遥测 / 圆角键帽 / 词学习…）+ 自定义 flag | DexKit 四路特征定位泛型读取器，按名改写返回值 | [KeyFlux](#参考文献) [FuckGboard](#参考文献) [Flag Atlas](#参考文献) |
+| 🚩 **Flag 引擎** | 300+ 服务端灰度开关预设 / 17 组（AI 写作 / Rambler 语音 / 语音听写 / 多语言 / Emoji Kitchen / 表情与贴纸 / 预测与纠错 / 编辑与工具栏 / 禁遥测 / 圆角键帽 / 词学习…）+ 自定义 flag | DexKit 四路特征定位泛型读取器，按名改写返回值 | [KeyFlux](#参考文献) [FuckGboard](#参考文献) [Flag Atlas](#参考文献) |
 | 🎨 **外观** | AMOLED 纯黑背景（深色模式） | 框架 `TypedArray.getColor` 改写 | [material-expressive-black](#参考文献) |
 | ⌨️ **输入** | 密码框显示完整全键盘 | before 阶段改写 `EditorInfo.inputType` | [ForceGboardInputType](#参考文献) |
 | ⌨️ **输入** | 禁止自动大写（纠错/候选词不再替你加大写，Shift 输入不动） | 框架层 `InputConnection` 全套改写 + Shift 跟踪（Android 12+） | [gboard-nocaps](#参考文献) |
-| ⌨️ **输入** | 中文九键数字页半角标点（`，。`→`,.`、标点栏→`+ − × ÷`，键面同步）· **仅 ~18.5.x**（依赖 `cF`/`cz` 混淆名，默认关） | 键盘状态位 + `commitText` 双路拦截 + 键面标签改写 | [gboardtweak](#参考文献) |
-| 🌐 **译词** | 候选词下方叠加译文（12 组离线词典、构词回退、DP 分词组合、语法修正、用户词表导入） | `SoftKeyDef` 签名匹配 + 纯离线词典管线 + 绘制 | [gboard-gloss](#参考文献) |
+| 🌐 **译词** | 候选词下方叠加译文（12 组离线词典、构词回退、DP 分词组合、语法修正） | `SoftKeyDef` 签名匹配 + 纯离线词典管线 + 绘制 | [gboard-gloss](#参考文献) |
 | 🔤 **双拼** | 键帽声/韵母提示（6 方案、动态提示、主字母隐藏/字号、分号键） | `SoftKeyView` overlay + composing 跟踪 | [shuangpin-hints](#参考文献) [fcitx/libime](#参考文献) |
 
 > 每一行都是一个独立开关，默认值保守（高风险项默认关闭）。
@@ -141,7 +140,7 @@ flag 名从混淆对象的 `a` 字段读取（失败沿继承链找首个 String
 </details>
 
 <details>
-<summary><b>④ 键帽级 hook（双拼 / 译词 / 九键键面）</b></summary>
+<summary><b>④ 键帽级 hook（双拼 / 译词）</b></summary>
 
 共同锚点是未混淆的 `com.google.android.libraries.inputmethod.widgets.SoftKeyView` 与
 `...metadata.SoftKeyDef`。译词按「首参数为 `SoftKeyDef` 的非静态方法」签名匹配绑定事件
@@ -161,15 +160,13 @@ flag 名从混淆对象的 `a` 字段读取（失败沿继承链找首个 String
 | `"Invalid flag: "` 特征 | Flag 引擎 | ✓ | ✓ |
 | `ClipboardContentProvider` | 剪贴板解除 | ✓ | ✓ |
 | `SoftKeyView` / `SoftKeyDef` | 双拼 · 译词 | ✓ / ✗* | ✓ / ✓ |
-| `LatinKeyboardWithNumberMode` + `aekp` | 九键标点 | ✓ / ✗ | ✓ / ✓ |
 | retention 特征 | 保存天数 | ✗ | ✗ |
 
-\* 16.6.3 无 `SoftKeyDef`，双拼/译词自动回退 TextView 标签路径。retention / `cF` / `cz` /
-`aekp.q` 为 18.5.4 才有的混淆名——矩阵如实反映版本漂移，对应功能自动降级。
+\* 16.6.3 无 `SoftKeyDef`，双拼/译词自动回退 TextView 标签路径；retention 特征两版都缺，保存天数功能自动降级。
 **扫描器 v2 解析 class_data 定义级方法/字段表**（非仅字符串池），对新版本 Gboard 秒级出矩阵，
 哨兵 workflow 每周自动比对基线 —— 见 [compat-test](compat-test/)。
 
-实测版本锚点（来自上游模块源码注释）：九键标点 = 18.5.4[^9]，FuckGboard flag 类 = 17.8.4–18.5.2[^6]。
+实测版本锚点（来自上游模块源码注释）：FuckGboard flag 类 = 17.8.4–18.5.2[^6]。
 
 ## 构建与安装
 
@@ -229,7 +226,7 @@ Switchboard 站在以下项目的肩膀上，特此致谢：
 | [6] | [EraserCN/FuckGboard](https://github.com/EraserCN/FuckGboard) | Rambler/WritingTools/圆角键帽/词学习 flag 表、多版本混淆类候选、LatinPrimeKeyboard 兜底 |
 | [7] | [hxreborn/gboard-material-expressive-black](https://github.com/hxreborn/gboard-material-expressive-black) | AMOLED `TypedArray` 方案、libxposed 新 API 工程范式 |
 | [8] | [kooritea/ForceGboardInputType](https://github.com/kooritea/ForceGboardInputType) | `EditorInfo` 输入类型改写规则 |
-| [9] | [RibosomeK/gboardtweak](https://github.com/RibosomeK/gboardtweak) | 九键数字页状态位、commitText 双路拦截、键面改写 |
+| [9] | [RibosomeK/gboardtweak](https://github.com/RibosomeK/gboardtweak) | 九键数字页状态位、commitText 双路拦截、键面改写（该子系统已于 v0.7.0 移除，保留致谢） |
 | [10] | [ziyuw-Plank/gboard-gloss](https://github.com/ziyuw-Plank/gboard-gloss) | 词典资产与离线翻译管线、`SoftKeyDef` 签名匹配、横幅 |
 | [11] | [kvmy666/Gboard (Gboard+)](https://github.com/kvmy666/Gboard) | 工具栏/保险库/撤销/光标思路（该子系统已于 v0.5.0 移除，保留致谢） |
 | [12] | [rikumi/gboard-shuangpin-hints](https://github.com/rikumi/gboard-shuangpin-hints) (LGPL-2.1) | 双拼方案引擎、`HintDrawable` 绘制、DeferredHooks 思路 |

@@ -14,9 +14,6 @@
     <string name="act_import_ok">Импортировано %1$d шт. Остановите Gboard для применения.</string>
     <string name="act_import_fail">Ошибка импорта: %1$s</string>
     <string name="clipboard_empty">Буфер обмена пуст</string>
-    <string name="import_glossary">Импорт глоссария (TSV)</string>
-    <string name="import_glossary_ok">Глоссарий импортирован (%1$d строк). Остановите Gboard для применения.</string>
-    <string name="import_glossary_fail">Ошибка чтения</string>
     <string name="search_hint">Поиск функций / переключателей</string>
     <string name="needs_restart">После изменений остановите Gboard</string>
     <string name="restart_note">v%1$s · libxposed API 102 · после изменений остановите Gboard</string>
@@ -51,14 +48,8 @@
     <string name="flag_grammar_d">grammar checker / proofread на устройстве</string>
     <string name="flag_writing_tools_t">Writing Tools</string>
     <string name="flag_writing_tools_d">AI-письмо для Pixel</string>
-    <string name="flag_writing_tools_v2_t">Writing Tools V2</string>
-    <string name="flag_writing_tools_v2_d">Готовые промпты / My Style (нужен предыдущий)</string>
     <string name="flag_all_keyboards_t">Writing Tools для всех языков</string>
     <string name="flag_all_keyboards_d">Широкие языковые теги</string>
-    <string name="writing_backend_t">AI-бэкенд</string>
-    <string name="backend_cloud">Облако (сервер Gboard)</string>
-    <string name="backend_aicore">Gemini Nano на устройстве</string>
-    <string name="backend_astrea">Приватный вывод Astrea (рекомендуется)</string>
     <string name="flag_multilingual_t">Многоязычный ввод</string>
     <string name="flag_multilingual_d">Смешивайте языки без переключения</string>
     <string name="flag_floating_t">Плавающая клавиатура</string>
@@ -97,8 +88,6 @@
     <string name="password_keyboard_d">⚠ Компромисс безопасности: Gboard может записывать пароли</string>
     <string name="nocaps_t">Без автозаглавных</string>
     <string name="nocaps_d">Исправления и подсказки больше не добавляют заглавные, которые вы не вводили (Shift не затрагивается)</string>
-    <string name="punctuation_t">Полуширинная пунктуация на 9-клав.</string>
-    <string name="punctuation_d">Цифровая страница: ，。 → , . и клавиши + − × ÷</string>
 
     <string name="gloss_t">Перевод кандидатов</string>
     <string name="gloss_d">Перевод под кандидатами (офлайн-словари)</string>
@@ -122,8 +111,6 @@
     <string name="shuangpin_semicolon_t">Клавиша ; </string>
     <string name="shuangpin_semicolon_d">Плавающая кнопка ; (для схемы MS)</string>
 
-    <string name="user_glossary_t">Свой глоссарий (TSV)</string>
-    <string name="user_glossary_d">Строка: слово&lt;TAB&gt;перевод, перекрывает встроенный</string>
 
     <string name="diag_service_t">Служба LSPosed</string>
     <string name="diag_scope_t">Скоуп Gboard</string>

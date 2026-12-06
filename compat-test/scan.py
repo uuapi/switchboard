@@ -28,16 +28,8 @@ ANCHORS = [
     ("flag_reader2", "str", "Invalid flag:", "FlagEngine: fallback 特征串"),
     ("retention", "str", "Failed to parse retention hours", "Clipboard: 保存时长解析方法特征串"),
     ("clipboard_provider", "cls", "Lcom/google/android/apps/inputmethod/libs/clipboard/ClipboardContentProvider;", "Clipboard: 剪贴板 Provider 类"),
-    ("softkey_view", "cls", "Lcom/google/android/libraries/inputmethod/widgets/SoftKeyView;", "通用: 键位视图（双拼/译词/九键键面）"),
+    ("softkey_view", "cls", "Lcom/google/android/libraries/inputmethod/widgets/SoftKeyView;", "通用: 键位视图（双拼/译词）"),
     ("softkey_def", "cls", "Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;", "通用: 键位元数据"),
-    ("number_mode_kb", "cls", "Lcom/google/android/apps/inputmethod/latin/keyboard/LatinKeyboardWithNumberMode;", "九键标点: 数字页键盘类"),
-    ("keyboard_state_method", "method", ("Lcom/google/android/libraries/inputmethod/keyboard/impl/Keyboard;", "cF"), "九键标点: 状态变更方法 cF"),
-    ("keyboard_state_field", "field", ("Lcom/google/android/libraries/inputmethod/keyboard/impl/Keyboard;", "F"), "九键标点: 状态字段 F"),
-    ("keyboard_name_method", "method", ("Lcom/google/android/libraries/inputmethod/keyboard/impl/Keyboard;", "cz"), "九键标点: 键盘名称方法 cz"),
-    ("commit_wrapper", "cls", "Laekp;", "九键标点: commitText 包装兜底类 (18.5.4)"),
-    ("commit_wrapper_method", "method", ("Laekp;", "q"), "九键标点: 包装类提交方法 q"),
-    ("strip_holder", "cls", "Lcom/google/android/libraries/inputmethod/keyboard/widget/ReadingTextCandidateHolderView;", "九键标点: 标点栏容器"),
-    ("autoscaletv", "cls", "Lcom/google/android/libraries/inputmethod/widgets/text/AutoCenterScaleTextView;", "Emoji 提亮: 候选文本视图"),
 ]
 
 FLAG_CLASS_CANDIDATES = ["adbx", "odx", "obw", "acps", "nxw", "ajoh"]  # FuckGboard 各版本 flag 类

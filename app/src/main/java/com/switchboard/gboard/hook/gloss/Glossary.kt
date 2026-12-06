@@ -6,7 +6,6 @@ package com.switchboard.gboard.hook.gloss
 
 import java.io.BufferedInputStream
 import java.io.BufferedReader
-import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.util.Locale
@@ -41,8 +40,6 @@ object Glossary {
     private val glossary = HashMap<String, String>()
     private var glossaryLoaded = false
     var glossaryBuiltin = 0
-        private set
-    var glossaryUser = 0
         private set
 
     @Synchronized
@@ -96,21 +93,15 @@ object Glossary {
 
 
     @Synchronized
-    fun loadGlossary(opener: Opener?, userTsv: String?) {
+    fun loadGlossary(opener: Opener?) {
         glossary.clear()
         glossaryBuiltin = 0
-        glossaryUser = 0
         glossaryLoaded = true
         if (opener != null) {
             try {
                 opener.open("glossary.tsv").use { glossaryBuiltin = mergeGlossaryStream(it, glossary) }
             } catch (ignored: Throwable) {
             }
-        }
-        if (!userTsv.isNullOrEmpty()) {
-            glossaryUser = mergeGlossaryStream(
-                ByteArrayInputStream(userTsv.toByteArray(Charsets.UTF_8)), glossary
-            )
         }
     }
 
@@ -528,7 +519,7 @@ object Glossary {
         if (word0 == null) return null
         val word = word0.trim()
         if (word.isEmpty() || word.length > 30) return null
-        if (!glossaryLoaded) loadGlossary(opener, null)
+        if (!glossaryLoaded) loadGlossary(opener)
 
         val ck = "$word\t$tgt"
         transCache[ck]?.let { return if (it == NONE) null else it }

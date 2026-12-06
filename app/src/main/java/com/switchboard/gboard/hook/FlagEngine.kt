@@ -86,10 +86,9 @@ object FlagEngine {
         }
     }
 
-    /** 组开关；writing_v2 依赖 writing_core */
+    /** 组开关；writing_core 由「写作工具」开关驱动 */
     private fun groupEnabled(key: String): Boolean = when (key) {
         "writing_core" -> Config.flagWritingTools
-        "writing_v2" -> Config.flagWritingTools && Config.flagWritingToolsV2
         else -> Config.bool("flag_$key", false)
     }
 
@@ -221,18 +220,10 @@ object FlagEngine {
         if (Config.flagWordLearning && name == "intended_oov_min_count") return 1L
         if (Config.flagRambler && name == "ad_activation_type") return 2L
 
-        // 3) AI 写作后端（三选 + 非 AICore 强制关闭端侧证明）
+        // 3) AI 写作：固定 Astrea 后端（3），并关掉端侧证明 / 混合推理
         if (Config.flagWritingTools) {
-            if (name == "writing_tools_v2_backend_type") {
-                return when (Config.writingBackend) {
-                    "cloud" -> 1L
-                    "aicore" -> 2L
-                    else -> 3L
-                }
-            }
-            if (Config.writingBackend != "aicore" &&
-                (name == "writing_tools_enable_hybrid" || name == "enable_on_device_proofread")
-            ) {
+            if (name == "writing_tools_v2_backend_type") return 3L
+            if (name == "writing_tools_enable_hybrid" || name == "enable_on_device_proofread") {
                 return boolTarget(false)
             }
             if (Config.flagAllKeyboards && name in WRITING_ALL_LANGUAGE_TAGS) return "*"

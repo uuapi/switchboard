@@ -62,12 +62,9 @@ object GlossHook {
         // 词典预热（首候选窗口到来前完成）
         Thread {
             runCatching {
-                Glossary.loadGlossary(opener, Config.str("user_glossary", ""))
+                Glossary.loadGlossary(opener)
                 openerReady = Glossary.glossaryBuiltin > 0
-                MLog.i(
-                    GROUP,
-                    "dict ready builtin=${Glossary.glossaryBuiltin} user=${Glossary.glossaryUser}"
-                )
+                MLog.i(GROUP, "dict ready builtin=${Glossary.glossaryBuiltin}")
             }.onFailure { MLog.e(GROUP, "dict load failed", it) }
         }.start()
 

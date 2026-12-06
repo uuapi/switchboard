@@ -14,9 +14,6 @@
     <string name="act_import_ok">%1$d 項目をインポートしました。Gboard を強制停止して反映してください。</string>
     <string name="act_import_fail">インポート失敗: %1$s</string>
     <string name="clipboard_empty">クリップボードが空です</string>
-    <string name="import_glossary">ユーザー対訳表をインポート（TSV）</string>
-    <string name="import_glossary_ok">対訳表をインポートしました（%1$d 行）。Gboard を強制停止して反映してください。</string>
-    <string name="import_glossary_fail">読み込み失敗</string>
     <string name="search_hint">機能・スイッチを検索</string>
     <string name="needs_restart">変更後は Gboard を強制停止してください</string>
     <string name="restart_note">v%1$s · libxposed API 102 · 変更後は Gboard を強制停止</string>
@@ -51,14 +48,8 @@
     <string name="flag_grammar_d">grammar checker / 端末内 proofread</string>
     <string name="flag_writing_tools_t">Writing Tools</string>
     <string name="flag_writing_tools_d">Pixel 専用 AI ライティング</string>
-    <string name="flag_writing_tools_v2_t">Writing Tools V2</string>
-    <string name="flag_writing_tools_v2_d">プリセットプロンプト / My Style（前項が必要）</string>
     <string name="flag_all_keyboards_t">全言語 Writing Tools</string>
     <string name="flag_all_keyboards_d">ワイルドカード言語タグ</string>
-    <string name="writing_backend_t">AI 推論バックエンド</string>
-    <string name="backend_cloud">クラウド（Gboard サーバー）</string>
-    <string name="backend_aicore">端末内 Gemini Nano</string>
-    <string name="backend_astrea">Astrea プライベート推論（推奨）</string>
     <string name="flag_multilingual_t">多言語入力</string>
     <string name="flag_multilingual_d">言語を切り替えずに混在入力</string>
     <string name="flag_floating_t">フローティングキーボード</string>
@@ -97,8 +88,6 @@
     <string name="password_keyboard_d">⚠ 注意: Gboard がパスワードを記録する可能性</string>
     <string name="nocaps_t">自動大文字化を禁止</string>
     <string name="nocaps_d">訂正や候補タップで勝手に大文字にしない（Shift で打った大文字はそのまま）</string>
-    <string name="punctuation_t">9 キー半角句読点</string>
-    <string name="punctuation_d">数字ページ: ，。 → , .、＋−×÷ キー</string>
 
     <string name="gloss_t">候補対訳</string>
     <string name="gloss_d">候補の下に対訳を表示（オフライン辞書）</string>
@@ -122,8 +111,6 @@
     <string name="shuangpin_semicolon_t">セミコロンキー</string>
     <string name="shuangpin_semicolon_d">浮動 ; ボタン（MS 方案用）</string>
 
-    <string name="user_glossary_t">ユーザー対訳表（TSV）</string>
-    <string name="user_glossary_d">1 行: 単語&lt;TAB&gt;対訳、内蔵を上書き</string>
 
     <string name="diag_service_t">LSPosed サービス</string>
     <string name="diag_scope_t">Gboard スコープ</string>

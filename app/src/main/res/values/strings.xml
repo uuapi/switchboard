@@ -15,9 +15,6 @@
     <string name="act_import_ok">已导入 %1$d 项，强停 Gboard 生效</string>
     <string name="act_import_fail">导入失败：%1$s</string>
     <string name="clipboard_empty">剪贴板为空</string>
-    <string name="import_glossary">导入用户词表 (TSV 文件)</string>
-    <string name="import_glossary_ok">词表已导入（%1$d 行），强停 Gboard 生效</string>
-    <string name="import_glossary_fail">读取失败</string>
     <string name="search_hint">搜索功能 / 开关名</string>
     <string name="needs_restart">改动后需强停 Gboard 生效</string>
     <string name="restart_note">v%1$s · libxposed API 102 · 改动后需强停 Gboard 生效</string>
@@ -56,14 +53,8 @@
     <string name="flag_grammar_d">grammar checker / on-device proofread</string>
     <string name="flag_writing_tools_t">写作工具 (Writing Tools)</string>
     <string name="flag_writing_tools_d">Pixel 专属 AI 写作</string>
-    <string name="flag_writing_tools_v2_t">写作工具 V2</string>
-    <string name="flag_writing_tools_v2_d">预置 prompt / My Style（需上一项开启）</string>
     <string name="flag_all_keyboards_t">写作后端全语言</string>
     <string name="flag_all_keyboards_d">language tags 置 * 支持全部语言</string>
-    <string name="writing_backend_t">AI 推理后端</string>
-    <string name="backend_cloud">云端 (Gboard Server)</string>
-    <string name="backend_aicore">设备端 Gemini Nano</string>
-    <string name="backend_astrea">Astrea 私有推理（推荐）</string>
     <string name="flag_multilingual_t">多语言同时输入</string>
     <string name="flag_multilingual_d">多种语言混合输入不切换</string>
     <string name="flag_floating_t">浮动键盘</string>
@@ -104,8 +95,6 @@
     <string name="password_keyboard_d">⚠ 密码框也显示全键盘，存在被记录的安全权衡</string>
     <string name="nocaps_t">禁止自动大写</string>
     <string name="nocaps_d">Gboard 纠错与候选词不再替你加大写（Shift 打的大写不动）</string>
-    <string name="punctuation_t">九键半角标点</string>
-    <string name="punctuation_d">中文九键数字页逗号/句号输出半角并显示 +−×÷</string>
 
     <!-- 译词 -->
     <string name="gloss_t">候选词译词</string>
@@ -132,8 +121,6 @@
     <string name="shuangpin_semicolon_d">浮动 ; 按钮（MS 等方案输入 ing 用）</string>
 
     <!-- 其他 -->
-    <string name="user_glossary_t">用户词表 (TSV)</string>
-    <string name="user_glossary_d">每行: 词条&lt;TAB&gt;译文，优先于内置词典</string>
 
     <!-- 诊断 -->
     <string name="diag_service_t">LSPosed 服务</string>

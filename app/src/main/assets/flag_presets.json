@@ -212,22 +212,6 @@
       }
     },
     {
-      "key": "writing_v2",
-      "flags": {
-        "enable_writing_tools_v2": true,
-        "enable_writing_tools_v2_on_toolbar": true,
-        "enable_writing_tools_suggest_style": true,
-        "writing_tools_v2": true,
-        "writing_tools_v2_enable_suggested_instructions": true,
-        "writing_tools_v2_enable_suggested_instructions_in_draft_response": true,
-        "writing_tools_v2_display_instruction_suggestions_in_zero_state": true,
-        "writing_tools_v2_allow_empty_user_instruction": true,
-        "writing_tools_v2_show_predefined_prompts": true,
-        "enable_writing_tools_my_style": true,
-        "enable_writing_tools_my_style_plus": true
-      }
-    },
-    {
       "key": "rounded_keys",
       "flags": {
         "belka_rounded_keyboard": true,

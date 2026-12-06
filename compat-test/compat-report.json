@@ -7,15 +7,7 @@
       "retention": false,
       "clipboard_provider": true,
       "softkey_view": true,
-      "softkey_def": false,
-      "number_mode_kb": true,
-      "keyboard_state_method": false,
-      "keyboard_state_field": true,
-      "keyboard_name_method": false,
-      "commit_wrapper": false,
-      "commit_wrapper_method": false,
-      "strip_holder": true,
-      "autoscaletv": false
+      "softkey_def": false
     },
     "flag_classes": [
       "odx",
@@ -32,15 +24,7 @@
       "retention": false,
       "clipboard_provider": true,
       "softkey_view": true,
-      "softkey_def": true,
-      "number_mode_kb": true,
-      "keyboard_state_method": false,
-      "keyboard_state_field": true,
-      "keyboard_name_method": false,
-      "commit_wrapper": true,
-      "commit_wrapper_method": false,
-      "strip_holder": true,
-      "autoscaletv": false
+      "softkey_def": true
     },
     "flag_classes": [
       "adbx",

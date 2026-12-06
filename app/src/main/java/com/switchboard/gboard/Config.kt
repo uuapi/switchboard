@@ -152,7 +152,6 @@ object Config {
     val amoledEnabled get() = bool("amoled_enabled", false)
     val passwordKeyboardEnabled get() = bool("password_keyboard_enabled", false)
     val nocapsEnabled get() = bool("nocaps_enabled", false)
-    val punctuationEnabled get() = bool("punctuation_enabled", false)
     val glossEnabled get() = bool("gloss_enabled", false)
     val shuangpinEnabled get() = bool("shuangpin_enabled", false)
     val verboseLog get() = bool("verbose_log", false)
@@ -161,11 +160,9 @@ object Config {
     // 只有需要跨功能判断的几项在这里显式暴露。
     val flagRambler get() = bool("flag_rambler", false)
     val flagWritingTools get() = bool("flag_writing_tools", false)
-    val flagWritingToolsV2 get() = bool("flag_writing_tools_v2", false)
     val flagAllKeyboards get() = bool("flag_all_keyboards", true)
     val flagWordLearning get() = bool("flag_word_learning", false)
     val flagClipboardChips get() = bool("flag_clipboard_chips", false)
-    val writingBackend get() = str("writing_backend", "astrea") // cloud | aicore | astrea
 
     // 自定义 flag：JSON 数组 [{name,type,value}]
     val customFlagsJson get() = str("custom_flags_json", "")
