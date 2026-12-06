@@ -54,14 +54,13 @@ Gboard 是 Android 上最强的输入法之一，但大量能力被 Google 的�
 |---|---|---|---|
 | 📋 **剪贴板** | 历史条数 / 保存天数解除限制 | DexKit 定位 → 改写 `ContentProvider#query` | [GboardHook](#参考文献) [KeyFlux](#参考文献) |
 | 📋 **剪贴板** | 敏感信息保护（OTP / 卡号 / 密码框内容不入历史） | `insert` 拦截 + 输入框类型判定 | [KeyFlux](#参考文献) |
-| 🚩 **Flag 引擎** | 300+ 服务端灰度开关预设 / 20 组（AI 写作 / Rambler 语音 / 语音听写 / 多语言 / Emoji Kitchen / 表情与贴纸 / 预测与纠错 / 编辑与工具栏 / 禁遥测 / 圆角键帽 / 词学习…）+ 自定义 flag | DexKit 四路特征定位泛型读取器，按名改写返回值 | [KeyFlux](#参考文献) [FuckGboard](#参考文献) [Flag Atlas](#参考文献) |
+| 🚩 **Flag 引擎** | 300+ 服务端灰度开关预设 / 18 组（AI 写作 / Rambler 语音 / 语音听写 / 多语言 / Emoji Kitchen / 表情与贴纸 / 预测与纠错 / 编辑与工具栏 / 禁遥测 / 圆角键帽 / 词学习…）+ 自定义 flag | DexKit 四路特征定位泛型读取器，按名改写返回值 | [KeyFlux](#参考文献) [FuckGboard](#参考文献) [Flag Atlas](#参考文献) |
 | 🎨 **外观** | AMOLED 纯黑背景（深色模式） | 框架 `TypedArray.getColor` 改写 | [material-expressive-black](#参考文献) |
-| 🎨 **外观** | 候选栏 emoji 100% 不透明 | `AutoCenterScaleTextView#onDraw` | [FuckGboard](#参考文献) |
 | ⌨️ **输入** | 密码框显示完整全键盘 | before 阶段改写 `EditorInfo.inputType` | [ForceGboardInputType](#参考文献) |
 | ⌨️ **输入** | 禁止自动大写（纠错/候选词不再替你加大写，Shift 输入不动） | 框架层 `InputConnection` 全套改写 + Shift 跟踪（Android 12+） | [gboard-nocaps](#参考文献) |
-| ⌨️ **输入** | 中文九键数字页半角标点（`，。`→`,.`、标点栏→`+ − × ÷`，键面同步） | 键盘状态位 + `commitText` 双路拦截 + 键面标签改写 | [gboardtweak](#参考文献) |
+| ⌨️ **输入** | 中文九键数字页半角标点（`，。`→`,.`、标点栏→`+ − × ÷`，键面同步）· **仅 ~18.5.x**（依赖 `cF`/`cz` 混淆名，默认关） | 键盘状态位 + `commitText` 双路拦截 + 键面标签改写 | [gboardtweak](#参考文献) |
 | 🌐 **译词** | 候选词下方叠加译文（12 组离线词典、构词回退、DP 分词组合、语法修正、用户词表导入） | `SoftKeyDef` 签名匹配 + 纯离线词典管线 + 绘制 | [gboard-gloss](#参考文献) |
-| 🔤 **双拼** | 键帽声/韵母提示（6 方案、动态提示、主字母隐藏/字号、分号键、emoji 联想） | `SoftKeyView` overlay + composing 跟踪 | [shuangpin-hints](#参考文献) [fcitx/libime](#参考文献) |
+| 🔤 **双拼** | 键帽声/韵母提示（6 方案、动态提示、主字母隐藏/字号、分号键） | `SoftKeyView` overlay + composing 跟踪 | [shuangpin-hints](#参考文献) [fcitx/libime](#参考文献) |
 
 > 每一行都是一个独立开关，默认值保守（高风险项默认关闭）。
 > v0.5.0 起移除了工具栏、RGB 灯效与工具入口（作用域请求 / 强停 / 恢复主题），详见 [CHANGELOG](CHANGELOG.md)。

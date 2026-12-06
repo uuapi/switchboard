@@ -150,10 +150,9 @@ object Config {
     val clipboardDays get() = int("clipboard_days", 0)            // 0 = 永久
     val secureClipboardEnabled get() = bool("secure_clipboard_enabled", true)
     val amoledEnabled get() = bool("amoled_enabled", false)
-    val emojiAlphaEnabled get() = bool("emoji_alpha_enabled", true)
     val passwordKeyboardEnabled get() = bool("password_keyboard_enabled", false)
     val nocapsEnabled get() = bool("nocaps_enabled", false)
-    val punctuationEnabled get() = bool("punctuation_enabled", true)
+    val punctuationEnabled get() = bool("punctuation_enabled", false)
     val glossEnabled get() = bool("gloss_enabled", false)
     val shuangpinEnabled get() = bool("shuangpin_enabled", false)
     val verboseLog get() = bool("verbose_log", false)
@@ -181,7 +180,6 @@ object Config {
     val shuangpinBlankLetters get() = bool("shuangpin_blank_letters", false)
     val shuangpinLetterSize get() = int("shuangpin_letter_size", 0) // 0 = 不改
     val shuangpinSemicolon get() = bool("shuangpin_semicolon", false)
-    val emojiSuggestEnabled get() = bool("emoji_suggest_enabled", false)
 
     // 译词扩展
     val glossBanner get() = bool("gloss_banner", false)

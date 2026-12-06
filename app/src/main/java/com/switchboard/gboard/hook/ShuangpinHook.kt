@@ -53,8 +53,6 @@ object ShuangpinHook {
 
     private var scheduled = false
     private var imeRef: WeakReference<InputMethodService>? = null
-
-    private var emojiRowRef: WeakReference<View>? = null
     private var semicolonBtnRef: WeakReference<View>? = null
 
     private class KeyState(val metadata: java.lang.reflect.Field?) {
@@ -263,7 +261,6 @@ object ShuangpinHook {
         composingRaw = text.toString()
         if (changed) {
             refreshLater()
-            updateEmojiRow()
         }
     }
 
@@ -471,100 +468,4 @@ object ShuangpinHook {
     private var lastIc: android.view.inputmethod.InputConnection? = null
 
     private fun currentIc(): android.view.inputmethod.InputConnection? = lastIc
-
-    // ---------- 灵活 emoji 联想（轻量词库版） ----------
-    private fun updateEmojiRow() {
-        val want = visible && !password && pinyinActive &&
-            Config.emojiSuggestEnabled && composingRaw.isNotEmpty()
-        if (!want) {
-            emojiRowRef?.get()?.let { runCatching { (it.parent as? ViewGroup)?.removeView(it) } }
-            emojiRowRef = null
-            return
-        }
-        val matches = EmojiLexicon.lookup(composingRaw)
-        if (matches.isEmpty()) {
-            emojiRowRef?.get()?.let { runCatching { (it.parent as? ViewGroup)?.removeView(it) } }
-            emojiRowRef = null
-            return
-        }
-        val ime = imeRef?.get() ?: return
-        val root = ime.window?.window?.decorView as? ViewGroup ?: return
-        mainHandler.post {
-            runCatching {
-                (emojiRowRef?.get())?.let { old ->
-                    runCatching { (old.parent as? ViewGroup)?.removeView(old) }
-                }
-                val dp = ime.resources.displayMetrics.density
-                val row = android.widget.LinearLayout(ime).apply {
-                    orientation = android.widget.LinearLayout.HORIZONTAL
-                    background = android.graphics.drawable.GradientDrawable().apply {
-                        setColor(0xF0202124.toInt())
-                        cornerRadius = 14f * dp
-                    }
-                    setPadding((8 * dp).toInt(), (4 * dp).toInt(), (8 * dp).toInt(), (4 * dp).toInt())
-                    for (emoji in matches.take(6)) {
-                        addView(
-                            android.widget.TextView(ime).apply {
-                                text = emoji
-                                textSize = 24f
-                                setPadding((6 * dp).toInt(), 0, (6 * dp).toInt(), 0)
-                                setOnClickListener {
-                                    lastIc?.commitText(emoji, 1)
-                                }
-                            }
-                        )
-                    }
-                    layoutParams = android.widget.FrameLayout.LayoutParams(
-                        android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
-                        android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
-                    ).apply {
-                        gravity = android.view.Gravity.BOTTOM or android.view.Gravity.CENTER_HORIZONTAL
-                        bottomMargin = (240 * dp).toInt()
-                    }
-                }
-                root.addView(row)
-                emojiRowRef = WeakReference(row)
-            }
-        }
-    }
-}
-
-/**
- * 内置拼音→emoji 轻量词库（前缀匹配）。
- */
-private object EmojiLexicon {
-    private val MAP = linkedMapOf(
-        "nihao" to listOf("👋", "😊"), "hai" to listOf("🙋"), "xieie" to listOf("🙏"),
-        "xiexie" to listOf("🙏"), "buyao" to listOf("🙅"), "hao" to listOf("👍"),
-        "zaoshanghao" to listOf("🌅"), "wanan" to listOf("🌙"), "ai" to listOf("❤️"),
-        "aini" to listOf("❤️"), "xiangni" to listOf("🥰"), "haha" to listOf("😂"),
-        "xixi" to listOf("🤭"), "wuliao" to listOf("😐"), "leile" to listOf("😴"),
-        "shuijiao" to listOf("😴"), "chi" to listOf("🍚"), "chifan" to listOf("🍜"),
-        "hecha" to listOf("🍵"), "kafei" to listOf("☕"), "pijiu" to listOf("🍺"),
-        "danao" to listOf("🧠"), "gongzuo" to listOf("💼"), "kaishi" to listOf("🚀"),
-        "wancheng" to listOf("✅"), "wenti" to listOf("❓"), "ok" to listOf("👌"),
-        "hao de" to listOf("👌"), "buxing" to listOf("🚫"), "zhuyi" to listOf("⚠️"),
-        "weixian" to listOf("☠️"), "kuaile" to listOf("😄"), "kaixin" to listOf("😄"),
-        "shengqi" to listOf("😡"), "kuming" to listOf("😢"), "lihai" to listOf("🔥"),
-        "zuiqiang" to listOf("💪"), "jiayou" to listOf("💪"), "dianhua" to listOf("📞"),
-        "shouji" to listOf("📱"), "diannao" to listOf("💻"), "youxi" to listOf("🎮"),
-        "yinyue" to listOf("🎵"), "dianying" to listOf("🎬"), "lvxing" to listOf("✈️"),
-        "qiche" to listOf("🚗"), "huoche" to listOf("🚄"), "tianqi" to listOf("🌤"),
-        "xiayu" to listOf("🌧"), "xiaxue" to listOf("❄️"), "taiyang" to listOf("☀️"),
-        "yueliang" to listOf("🌙"), "xingxing" to listOf("⭐"), "hua" to listOf("🌸"),
-        "gou" to listOf("🐶"), "mao" to listOf("🐱"), "xiong" to listOf("🐻"),
-        "laoshu" to listOf("🐭"), "tuzi" to listOf("🐰"), "yu" to listOf("🐟"),
-        "niao" to listOf("🐦"), "pingguo" to listOf("🍎"), "xigua" to listOf("🍉"),
-        "caomei" to listOf("🍓"), "dangao" to listOf("🎂"), "tang" to listOf("🍬"),
-        "shengri" to listOf("🎂"), "zhufu" to listOf("🎉"), "xinqing" to listOf("🫶"),
-    )
-
-    fun lookup(composing: String): List<String> {
-        val key = composing.lowercase().replace("'", "").replace("’", "").trim()
-        if (key.isEmpty()) return emptyList()
-        MAP[key]?.let { return it }
-        // 前缀匹配（拼音未打完）
-        return MAP.entries.filter { it.key.startsWith(key) && it.key != key }
-            .take(3).map { it.value.firstOrNull() ?: "" }.filter { it.isNotEmpty() && !it.first().isLetter() }
-    }
 }

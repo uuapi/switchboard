@@ -92,8 +92,6 @@ object SettingsModel {
             Item.Switch("flag_rounded_keys", R.string.flag_rounded_t, R.string.flag_rounded_d),
             Item.Switch("flag_word_learning", R.string.flag_word_learning_t, R.string.flag_word_learning_d),
             Item.Switch("flag_predict", R.string.flag_predict_t, R.string.flag_predict_d),
-            Item.Switch("flag_inline_suggestions", R.string.flag_inline_t, R.string.flag_inline_d),
-            Item.Switch("flag_tflite", R.string.flag_tflite_t, R.string.flag_tflite_d),
             Item.Switch("flag_emoji_expr", R.string.flag_emoji_expr_t, R.string.flag_emoji_expr_d),
             Item.Switch("flag_editing", R.string.flag_editing_t, R.string.flag_editing_d),
             Item.Switch("flag_clipboard_chips", R.string.flag_chips_t, R.string.flag_chips_d),
@@ -101,12 +99,11 @@ object SettingsModel {
         )),
         Section(title = R.string.sec_appearance, icon = Icons.Filled.Palette, items = listOf(
             Item.Switch("amoled_enabled", R.string.amoled_t, R.string.amoled_d),
-            Item.Switch("emoji_alpha_enabled", R.string.emoji_alpha_t, R.string.emoji_alpha_d, true),
         )),
         Section(title = R.string.sec_input, icon = Icons.Filled.Keyboard, items = listOf(
             Item.Switch("password_keyboard_enabled", R.string.password_keyboard_t, R.string.password_keyboard_d),
             Item.Switch("nocaps_enabled", R.string.nocaps_t, R.string.nocaps_d),
-            Item.Switch("punctuation_enabled", R.string.punctuation_t, R.string.punctuation_d, true),
+            Item.Switch("punctuation_enabled", R.string.punctuation_t, R.string.punctuation_d),
         )),
         Section(title = R.string.sec_gloss, icon = Icons.Filled.GTranslate, items = listOf(
             Item.Switch("gloss_enabled", R.string.gloss_t, R.string.gloss_d),
@@ -122,7 +119,6 @@ object SettingsModel {
             Item.Switch("shuangpin_blank_letters", R.string.shuangpin_blank_t, R.string.shuangpin_blank_d),
             Item.Num("shuangpin_letter_size", R.string.shuangpin_letter_size_t, R.string.shuangpin_letter_size_d),
             Item.Switch("shuangpin_semicolon", R.string.shuangpin_semicolon_t, R.string.shuangpin_semicolon_d),
-            Item.Switch("emoji_suggest_enabled", R.string.emoji_suggest_t, R.string.emoji_suggest_d),
         )),
     )
 

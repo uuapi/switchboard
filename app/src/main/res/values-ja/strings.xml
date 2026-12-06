@@ -77,10 +77,6 @@
     <string name="flag_rounded_d">Material 3 Expressive キーキャップ</string>
     <string name="flag_word_learning_t">強化単語学習</string>
     <string name="flag_word_learning_d">高速 OOV / 動的 LM / 概念予測</string>
-    <string name="flag_inline_t">インライン候補（実験的）</string>
-    <string name="flag_inline_d">デコーダ側インライン候補</string>
-    <string name="flag_tflite_t">TFLite エンジン（実験的）</string>
-    <string name="flag_tflite_d">ニューラル予測の高速化</string>
     <string name="flag_chips_t">クリップボードチップ</string>
     <string name="flag_chips_d">上の解放機能と相互排他</string>
     <string name="flag_voice_t">音声入力の拡張</string>
@@ -96,8 +92,6 @@
 
     <string name="amoled_t">AMOLED 純黒</string>
     <string name="amoled_d">ダークモードで黒サーフェスを強制</string>
-    <string name="emoji_alpha_t">候補絵文字を不透明化</string>
-    <string name="emoji_alpha_d">候補バーの絵文字を 100% アルファに</string>
 
     <string name="password_keyboard_t">パスワード欄フルキーボード</string>
     <string name="password_keyboard_d">⚠ 注意: Gboard がパスワードを記録する可能性</string>
@@ -127,8 +121,6 @@
     <string name="shuangpin_letter_size_d">0 = 変更しない</string>
     <string name="shuangpin_semicolon_t">セミコロンキー</string>
     <string name="shuangpin_semicolon_d">浮動 ; ボタン（MS 方案用）</string>
-    <string name="emoji_suggest_t">柔軟な絵文字候補</string>
-    <string name="emoji_suggest_d">入力中に内蔵ピンイン→絵文字辞書</string>
 
     <string name="user_glossary_t">ユーザー対訳表（TSV）</string>
     <string name="user_glossary_d">1 行: 単語&lt;TAB&gt;対訳、内蔵を上書き</string>

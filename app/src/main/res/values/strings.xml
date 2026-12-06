@@ -82,10 +82,6 @@
     <string name="flag_rounded_d">Material 3 Expressive 键帽样式</string>
     <string name="flag_word_learning_t">增强词学习</string>
     <string name="flag_word_learning_d">新词秒学/动态 LM/概念预测</string>
-    <string name="flag_inline_t">行内联想 (实验)</string>
-    <string name="flag_inline_d">decoder 侧 inline suggestions</string>
-    <string name="flag_tflite_t">TFLite 引擎 (实验)</string>
-    <string name="flag_tflite_d">神经网络预测加速引擎</string>
     <string name="flag_chips_t">剪贴板操作 Chips</string>
     <string name="flag_chips_d">与上方限制解除互斥</string>
     <string name="flag_voice_t">语音听写增强</string>
@@ -102,8 +98,6 @@
     <!-- 外观 -->
     <string name="amoled_t">AMOLED 纯黑背景</string>
     <string name="amoled_d">深色模式下 surface 容器改纯黑</string>
-    <string name="emoji_alpha_t">候选 emoji 提亮</string>
-    <string name="emoji_alpha_d">候选栏 emoji 强制 100% 不透明</string>
 
     <!-- 输入 -->
     <string name="password_keyboard_t">密码框完整键盘</string>
@@ -136,8 +130,6 @@
     <string name="shuangpin_letter_size_d">0 = 不改</string>
     <string name="shuangpin_semicolon_t">分号键</string>
     <string name="shuangpin_semicolon_d">浮动 ; 按钮（MS 等方案输入 ing 用）</string>
-    <string name="emoji_suggest_t">灵活 emoji 联想</string>
-    <string name="emoji_suggest_d">拼音输入时按内置词库显示 emoji 候选</string>
 
     <!-- 其他 -->
     <string name="user_glossary_t">用户词表 (TSV)</string>

@@ -276,20 +276,6 @@
       }
     },
     {
-      "key": "inline_suggestions",
-      "flags": {
-        "enable_inline_suggestions_on_decoder_side": true,
-        "enable_multiword_predictions_as_inline_from_crank_cifg": true
-      }
-    },
-    {
-      "key": "tflite",
-      "flags": {
-        "enable_nwp_tflite_engine": true,
-        "enable_emoji_predictor_tflite_engine": true
-      }
-    },
-    {
       "key": "clipboard_chips",
       "flags": {
         "enable_clipboard_action_chips": true,

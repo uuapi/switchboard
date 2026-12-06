@@ -77,10 +77,6 @@
     <string name="flag_rounded_d">Кейкапы Material 3 Expressive</string>
     <string name="flag_word_learning_t">Усиленное обучение слов</string>
     <string name="flag_word_learning_d">Быстрый OOV / динамическая LM / концепт-предсказание</string>
-    <string name="flag_inline_t">Инлайн-подсказки (эксп.)</string>
-    <string name="flag_inline_d">инлайн-подсказки на стороне декодера</string>
-    <string name="flag_tflite_t">Движок TFLite (эксп.)</string>
-    <string name="flag_tflite_d">Ускорение нейросетевого предсказания</string>
     <string name="flag_chips_t">Чипы буфера обмена</string>
     <string name="flag_chips_d">Взаимоисключимо с разблокировкой выше</string>
     <string name="flag_voice_t">Голосовой ввод</string>
@@ -96,8 +92,6 @@
 
     <string name="amoled_t">AMOLED-чёрный</string>
     <string name="amoled_d">Чисто чёрные поверхности в тёмной теме</string>
-    <string name="emoji_alpha_t">Непрозрачные эмодзи</string>
-    <string name="emoji_alpha_d">100% альфа для эмодзи в строке кандидатов</string>
 
     <string name="password_keyboard_t">Полная клавиатура в полях пароля</string>
     <string name="password_keyboard_d">⚠ Компромисс безопасности: Gboard может записывать пароли</string>
@@ -127,8 +121,6 @@
     <string name="shuangpin_letter_size_d">0 = не менять</string>
     <string name="shuangpin_semicolon_t">Клавиша ; </string>
     <string name="shuangpin_semicolon_d">Плавающая кнопка ; (для схемы MS)</string>
-    <string name="emoji_suggest_t">Гибкие эмодзи-подсказки</string>
-    <string name="emoji_suggest_d">Встроенный словарь пиньинь → эмодзи при вводе</string>
 
     <string name="user_glossary_t">Свой глоссарий (TSV)</string>
     <string name="user_glossary_d">Строка: слово&lt;TAB&gt;перевод, перекрывает встроенный</string>

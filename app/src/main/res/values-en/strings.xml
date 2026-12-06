@@ -77,10 +77,6 @@
     <string name="flag_rounded_d">Material 3 Expressive keycaps</string>
     <string name="flag_word_learning_t">Enhanced word learning</string>
     <string name="flag_word_learning_d">Fast OOV / dynamic LM / concept prediction</string>
-    <string name="flag_inline_t">Inline suggestions (experimental)</string>
-    <string name="flag_inline_d">decoder-side inline suggestions</string>
-    <string name="flag_tflite_t">TFLite engine (experimental)</string>
-    <string name="flag_tflite_d">Neural prediction acceleration</string>
     <string name="flag_chips_t">Clipboard action chips</string>
     <string name="flag_chips_d">Mutually exclusive with the unlock above</string>
     <string name="flag_voice_t">Voice and dictation</string>
@@ -96,8 +92,6 @@
 
     <string name="amoled_t">AMOLED pure black</string>
     <string name="amoled_d">Force black surfaces in dark mode</string>
-    <string name="emoji_alpha_t">Opaque candidate emoji</string>
-    <string name="emoji_alpha_d">Force 100% alpha on candidate bar emoji</string>
 
     <string name="password_keyboard_t">Full keyboard in password fields</string>
     <string name="password_keyboard_d">⚠ Security trade-off: Gboard may record passwords</string>
@@ -127,8 +121,6 @@
     <string name="shuangpin_letter_size_d">0 = keep</string>
     <string name="shuangpin_semicolon_t">Semicolon key</string>
     <string name="shuangpin_semicolon_d">Floating ; button (for MS-style ing)</string>
-    <string name="emoji_suggest_t">Flexible emoji suggestions</string>
-    <string name="emoji_suggest_d">Builtin pinyin → emoji lexicon while composing</string>
 
     <string name="user_glossary_t">User glossary (TSV)</string>
     <string name="user_glossary_d">Each line: word&lt;TAB&gt;gloss, overrides builtin</string>

@@ -77,10 +77,6 @@
     <string name="flag_rounded_d">Teclas Material 3 Expressive</string>
     <string name="flag_word_learning_t">Aprendizaje de palabras mejorado</string>
     <string name="flag_word_learning_d">OOV rápido / LM dinámico / predicción de conceptos</string>
-    <string name="flag_inline_t">Sugerencias en línea (experimental)</string>
-    <string name="flag_inline_d">sugerencias en línea del decodificador</string>
-    <string name="flag_tflite_t">Motor TFLite (experimental)</string>
-    <string name="flag_tflite_d">Acelera la predicción neuronal</string>
     <string name="flag_chips_t">Chips del portapapeles</string>
     <string name="flag_chips_d">Excluyente con el desbloqueo de arriba</string>
     <string name="flag_voice_t">Voz y dictado</string>
@@ -96,8 +92,6 @@
 
     <string name="amoled_t">Negro puro AMOLED</string>
     <string name="amoled_d">Fuerza superficies negras en modo oscuro</string>
-    <string name="emoji_alpha_t">Emojis de candidatos opacos</string>
-    <string name="emoji_alpha_d">Fuerza 100% de alfa en los emojis de candidatos</string>
 
     <string name="password_keyboard_t">Teclado completo en campos de contraseña</string>
     <string name="password_keyboard_d">⚠ Riesgo: Gboard podría registrar contraseñas</string>
@@ -127,8 +121,6 @@
     <string name="shuangpin_letter_size_d">0 = no cambiar</string>
     <string name="shuangpin_semicolon_t">Tecla punto y coma</string>
     <string name="shuangpin_semicolon_d">Botón ; flotante (para esquema MS)</string>
-    <string name="emoji_suggest_t">Sugerencias flexibles de emoji</string>
-    <string name="emoji_suggest_d">Diccionario pinyin → emoji mientras escribes</string>
 
     <string name="user_glossary_t">Glosario propio (TSV)</string>
     <string name="user_glossary_d">Cada línea: palabra&lt;TAB&gt;glosa, anula el integrado</string>

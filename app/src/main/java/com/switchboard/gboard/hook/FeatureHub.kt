@@ -23,7 +23,6 @@ object FeatureHub {
         safe("amoled") { if (Config.amoledEnabled) AmoledHook.install(module) }
         safe("inputtype") { if (Config.passwordKeyboardEnabled) InputTypeHook.install(module) }
         safe("nocaps") { if (Config.nocapsEnabled) NoCapsHook.install(module, cl) }
-        safe("emojialpha") { if (Config.emojiAlphaEnabled) EmojiAlphaHook.install(module, cl) }
         safe("punctuation") { if (Config.punctuationEnabled) PunctuationHook.install(module, cl) }
         safe("shuangpin") { if (Config.shuangpinEnabled) ShuangpinHook.install(module, cl) }
         safe("gloss") { if (Config.glossEnabled) GlossHook.install(module, cl) }
