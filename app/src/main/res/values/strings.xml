@@ -94,7 +94,9 @@
     <string name="password_keyboard_t">密码框完整键盘</string>
     <string name="password_keyboard_d">⚠ 密码框也显示全键盘，存在被记录的安全权衡</string>
     <string name="nocaps_t">禁止自动大写</string>
-    <string name="nocaps_d">Gboard 纠错与候选词不再替你加大写（Shift 打的大写不动）</string>
+    <string name="nocaps_d">Gboard 纠错与候选词不再替你加大写（Shift 打的大写不动）</string>
+    <string name="emoji_shortcodes_t">Emoji 短码</string>
+    <string name="emoji_shortcodes_d">输入 :sm 弹出 emoji 候选条，回车取第一个（:tada: 自动替换）</string>
 
     <!-- 译词 -->
     <string name="gloss_t">候选词译词</string>

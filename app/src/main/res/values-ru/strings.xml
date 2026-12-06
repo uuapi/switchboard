@@ -87,7 +87,9 @@
     <string name="password_keyboard_t">Полная клавиатура в полях пароля</string>
     <string name="password_keyboard_d">⚠ Компромисс безопасности: Gboard может записывать пароли</string>
     <string name="nocaps_t">Без автозаглавных</string>
-    <string name="nocaps_d">Исправления и подсказки больше не добавляют заглавные, которые вы не вводили (Shift не затрагивается)</string>
+    <string name="nocaps_d">Исправления и подсказки больше не добавляют заглавные, которые вы не вводили (Shift не затрагивается)</string>
+    <string name="emoji_shortcodes_t">Эмодзи-шорткоды</string>
+    <string name="emoji_shortcodes_d">Введите :sm — появится полоса эмодзи, Enter берёт первую (:tada: заменяется сразу)</string>
 
     <string name="gloss_t">Перевод кандидатов</string>
     <string name="gloss_d">Перевод под кандидатами (офлайн-словари)</string>

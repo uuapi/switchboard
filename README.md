@@ -58,6 +58,7 @@ Gboard 是 Android 上最强的输入法之一，但大量能力被 Google 的�
 | 🎨 **外观** | AMOLED 纯黑背景（深色模式） | 框架 `TypedArray.getColor` 改写 | [material-expressive-black](#参考文献) |
 | ⌨️ **输入** | 密码框显示完整全键盘 | before 阶段改写 `EditorInfo.inputType` | [ForceGboardInputType](#参考文献) |
 | ⌨️ **输入** | 禁止自动大写（纠错/候选词不再替你加大写，Shift 输入不动） | 框架层 `InputConnection` 全套改写 + Shift 跟踪（Android 12+） | [gboard-nocaps](#参考文献) |
+| ⌨️ **输入** | Emoji 短码（`:sm` → 弹出候选条，回车取首个，`:tada:` 自动替换） | 只 hook 服务类公开回调 + 本进程 `InputConnection`，零混淆依赖 | [gboard-emoji-shortcodes](#参考文献) |
 | 🌐 **译词** | 候选词下方叠加译文（12 组离线词典、构词回退、DP 分词组合、语法修正） | `SoftKeyDef` 签名匹配 + 纯离线词典管线 + 绘制 | [gboard-gloss](#参考文献) |
 | 🔤 **双拼** | 键帽声/韵母提示（6 方案、动态提示、主字母隐藏/字号、分号键） | `SoftKeyView` overlay + composing 跟踪 | [shuangpin-hints](#参考文献) [fcitx/libime](#参考文献) |
 
@@ -235,6 +236,7 @@ Switchboard 站在以下项目的肩膀上，特此致谢：
 | [15] | CC-CEDICT · JMdict · FreeDict | 离线词典数据源（经 gboard-gloss 预处理） |
 | [16] | [lewisdoesstuff/gboard-nocaps](https://github.com/lewisdoesstuff/gboard-nocaps) (MIT) | 禁止自动大写：`InputConnection` 改写规则、Shift/纠错判定 |
 | [17] | [stupidgiraffe/gboard-flag-atlas](https://github.com/stupidgiraffe/gboard-flag-atlas) (注释 CC BY 4.0) | 691 条 Gboard flag 标识符与分类，v0.6.0 起作为预设表扩充来源 |
+| [18] | [htryban/gboard-emoji-shortcodes](https://github.com/htryban/gboard-emoji-shortcodes) (MIT) | :emoji: 短码搜索、候选条 UI 与回车接管 |
 
 ## 许可证
 

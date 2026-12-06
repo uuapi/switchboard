@@ -87,7 +87,9 @@
     <string name="password_keyboard_t">Teclado completo en campos de contraseña</string>
     <string name="password_keyboard_d">⚠ Riesgo: Gboard podría registrar contraseñas</string>
     <string name="nocaps_t">Sin mayúsculas automáticas</string>
-    <string name="nocaps_d">Las correcciones y predicciones dejan de añadir mayúsculas que no escribiste (tu Shift no se toca)</string>
+    <string name="nocaps_d">Las correcciones y predicciones dejan de añadir mayúsculas que no escribiste (tu Shift no se toca)</string>
+    <string name="emoji_shortcodes_t">Códigos de emoji</string>
+    <string name="emoji_shortcodes_d">Escribe :sm para ver una tira de emojis; Enter elige el primero (:tada: se sustituye solo)</string>
 
     <string name="gloss_t">Glosa de candidatos</string>
     <string name="gloss_d">Traducción bajo los candidatos (diccionarios sin conexión)</string>

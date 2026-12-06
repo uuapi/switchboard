@@ -87,7 +87,9 @@
     <string name="password_keyboard_t">パスワード欄フルキーボード</string>
     <string name="password_keyboard_d">⚠ 注意: Gboard がパスワードを記録する可能性</string>
     <string name="nocaps_t">自動大文字化を禁止</string>
-    <string name="nocaps_d">訂正や候補タップで勝手に大文字にしない（Shift で打った大文字はそのまま）</string>
+    <string name="nocaps_d">訂正や候補タップで勝手に大文字にしない（Shift で打った大文字はそのまま）</string>
+    <string name="emoji_shortcodes_t">絵文字ショートコード</string>
+    <string name="emoji_shortcodes_d">:sm で絵文字候補バーを表示、Enter で先頭を選択（:tada: は自動置換）</string>
 
     <string name="gloss_t">候補対訳</string>
     <string name="gloss_d">候補の下に対訳を表示（オフライン辞書）</string>

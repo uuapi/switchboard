@@ -87,7 +87,9 @@
     <string name="password_keyboard_t">Full keyboard in password fields</string>
     <string name="password_keyboard_d">⚠ Security trade-off: Gboard may record passwords</string>
     <string name="nocaps_t">No auto-capitals</string>
-    <string name="nocaps_d">Corrections and tapped predictions stop adding capitals you did not type (your Shift stays untouched)</string>
+    <string name="nocaps_d">Corrections and tapped predictions stop adding capitals you did not type (your Shift stays untouched)</string>
+    <string name="emoji_shortcodes_t">Emoji shortcodes</string>
+    <string name="emoji_shortcodes_d">Type :sm for an emoji strip; Enter takes the first one (:tada: replaces itself)</string>
 
     <string name="gloss_t">Candidate gloss</string>
     <string name="gloss_d">Show translations under candidates (offline dictionaries)</string>

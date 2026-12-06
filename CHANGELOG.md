@@ -2,6 +2,24 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [v0.7.1] — 整合 Emoji 短码
+
+### 新增
+- **Emoji 短码**（移植自 [htryban/gboard-emoji-shortcodes](https://github.com/htryban/gboard-emoji-shortcodes)，MIT）：
+  输入 `:sm` 在键盘上方弹出 emoji 候选条，回车取第一个；`:tada:` 这类闭合短码直接替换。
+  - 只 hook Gboard 服务类 `com.android.inputmethod.latin.LatinIME` 的**公开**输入法回调
+    （`onUpdateSelection` / `onComputeInsets` / `onStartInputView`）与本进程的
+    `InputConnection`，**零 Gboard 混淆依赖**，升级不易失效
+  - 自带 1980 条短码表（`assets/emoji.tsv`，38 KB）；排序：完全同名 → 前缀 → 词内前缀 →
+    多词按序 → 多词乱序 → 子串，同分按使用频次
+  - 密码框 / 数字框自动跳过；候选项带"emoji + 短码"标签，点击或回车插入并补空格
+
+### 变更
+- 设置项 38 → 39（新增「Emoji 短码」开关，默认关）
+- 文案 5 语言各 118 → 120 条
+- 单测 27 → 35（新增 `EmojiIndexTest`：排序与多词匹配规则）
+- 版本号 0.7.0(16) → 0.7.1(17)，`module.prop` 与 `update.json` 同步
+
 ## [v0.7.0] — 移除九键标点链路、用户词表与写作后端选项
 
 三项在"大多数 Gboard 版本 / 大多数用户"前提下收益不足的功能。

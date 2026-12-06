@@ -1,6 +1,7 @@
 package com.switchboard.gboard.hook
 
 import com.switchboard.gboard.Config
+import com.switchboard.gboard.hook.emoji.EmojiShortcodesHook
 import com.switchboard.gboard.util.MLog
 import io.github.libxposed.api.XposedModule
 
@@ -23,6 +24,7 @@ object FeatureHub {
         safe("amoled") { if (Config.amoledEnabled) AmoledHook.install(module) }
         safe("inputtype") { if (Config.passwordKeyboardEnabled) InputTypeHook.install(module) }
         safe("nocaps") { if (Config.nocapsEnabled) NoCapsHook.install(module, cl) }
+        safe("emoji") { if (Config.emojiShortcodesEnabled) EmojiShortcodesHook.install(module, cl) }
         safe("shuangpin") { if (Config.shuangpinEnabled) ShuangpinHook.install(module, cl) }
         safe("gloss") { if (Config.glossEnabled) GlossHook.install(module, cl) }
 

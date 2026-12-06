@@ -89,6 +89,7 @@ object SettingsModel {
         Section(title = R.string.sec_input, icon = Icons.Filled.Keyboard, items = listOf(
             Item.Switch("password_keyboard_enabled", R.string.password_keyboard_t, R.string.password_keyboard_d),
             Item.Switch("nocaps_enabled", R.string.nocaps_t, R.string.nocaps_d),
+            Item.Switch("emoji_shortcodes_enabled", R.string.emoji_shortcodes_t, R.string.emoji_shortcodes_d),
         )),
         Section(title = R.string.sec_gloss, icon = Icons.Filled.GTranslate, items = listOf(
             Item.Switch("gloss_enabled", R.string.gloss_t, R.string.gloss_d),
