@@ -2,6 +2,27 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [v0.6.0] — 整合：Flag 预设扩容 + 禁止自动大写
+
+### 新增
+- **Flag 预设扩容**：从 [Gboard Flag Atlas](https://github.com/stupidgiraffe/gboard-flag-atlas)
+  （691 条标识符，注释 CC BY 4.0）筛出 142 条并入预设表，16 组 186 条 → **20 组 329 条**：
+  - 新组：语音听写 23 · 编辑与工具栏 15 · Emoji 与表情 42 · 预测与纠错 32
+  - 并入既有组：AI 与写作 +22、多语言 +8
+  - 筛选规则（保守）：仅 `enable_/allow_/use_/show_/always_` 正向布尔项；排除
+    数值/字符串参数（`_ms`/`_threshold`/`_mode`/`_languages` 等后缀）、
+    `impact=Privacy / permissions` 条目、以及与 `FlagEngine` 剪贴板强制关闭项同名的 flag
+- **禁止自动大写**（移植自 [lewisdoesstuff/gboard-nocaps](https://github.com/lewisdoesstuff/gboard-nocaps)，MIT）：
+  hook 框架层 `InputConnection`（`commitText` / `replaceText` / `deleteSurroundingText` /
+  `setComposingRegion` / `commitCorrection` / `sendKeyEvent`），回读原文后只降 Gboard
+  自己添加的大写，用户按 Shift 输入的大写不受影响。需 Android 12+（`getSurroundingText`），
+  低版本自动跳过安装。
+
+### 变更
+- 设置项 41 → 46（新增 4 个 flag 组开关 + 1 个「禁止自动大写」）
+- 版本号 0.5.0(12) → 0.6.0(13)，`module.prop` 同步
+- 文案 5 语言各 132 → 142 条，键集仍完全一致
+
 ## [v0.5.0] — 精简：移除工具栏 / 灯效 / 工具入口
 
 ### 移除

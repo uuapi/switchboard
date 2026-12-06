@@ -85,6 +85,14 @@
     <string name="flag_tflite_d">Ускорение нейросетевого предсказания</string>
     <string name="flag_chips_t">Чипы буфера обмена</string>
     <string name="flag_chips_d">Взаимоисключимо с разблокировкой выше</string>
+    <string name="flag_voice_t">Голосовой ввод</string>
+    <string name="flag_voice_d">Панель диктовки, аудиофокус, офлайн-распознавание — 23 флага</string>
+    <string name="flag_predict_t">Предсказания и исправления</string>
+    <string name="flag_predict_d">Нейродекодер, биасинг контактов, инлайн-подсказки — 32 флага</string>
+    <string name="flag_emoji_expr_t">Эмодзи и выражения</string>
+    <string name="flag_emoji_expr_d">Обзор Emoji Kitchen, динамические стикеры, поиск GIF — 42 флага</string>
+    <string name="flag_editing_t">Редактирование и панель</string>
+    <string name="flag_editing_d">Расширенная история буфера, настройка верхней панели, супер-иконки — 15 флагов</string>
     <string name="custom_flags_t">Свои флаги (JSON)</string>
     <string name="custom_flags_d">напр. [{\"name\":\"enable_x\",\"type\":\"bool\",\"value\":\"true\"}]</string>
 
@@ -95,6 +103,8 @@
 
     <string name="password_keyboard_t">Полная клавиатура в полях пароля</string>
     <string name="password_keyboard_d">⚠ Компромисс безопасности: Gboard может записывать пароли</string>
+    <string name="nocaps_t">Без автозаглавных</string>
+    <string name="nocaps_d">Исправления и подсказки больше не добавляют заглавные, которые вы не вводили (Shift не затрагивается)</string>
     <string name="punctuation_t">Полуширинная пунктуация на 9-клав.</string>
     <string name="punctuation_d">Цифровая страница: ，。 → , . и клавиши + − × ÷</string>
 

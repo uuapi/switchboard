@@ -85,6 +85,14 @@
     <string name="flag_tflite_d">Acelera la predicción neuronal</string>
     <string name="flag_chips_t">Chips del portapapeles</string>
     <string name="flag_chips_d">Excluyente con el desbloqueo de arriba</string>
+    <string name="flag_voice_t">Voz y dictado</string>
+    <string name="flag_voice_d">Barra de dictado, foco de audio, reconocimiento local — 23 flags</string>
+    <string name="flag_predict_t">Predicción y corrección</string>
+    <string name="flag_predict_d">Decodificador neuronal, sesgo de contactos, sugerencias en línea — 32 flags</string>
+    <string name="flag_emoji_expr_t">Emoji y expresión</string>
+    <string name="flag_emoji_expr_d">Explorar Emoji Kitchen, stickers dinámicos, búsqueda de GIF — 42 flags</string>
+    <string name="flag_editing_t">Edición y barra</string>
+    <string name="flag_editing_d">Historial de portapapeles ampliado, barra superior, supericonos — 15 flags</string>
     <string name="custom_flags_t">Flags personalizados (JSON)</string>
     <string name="custom_flags_d">p. ej. [{\"name\":\"enable_x\",\"type\":\"bool\",\"value\":\"true\"}]</string>
 
@@ -95,6 +103,8 @@
 
     <string name="password_keyboard_t">Teclado completo en campos de contraseña</string>
     <string name="password_keyboard_d">⚠ Riesgo: Gboard podría registrar contraseñas</string>
+    <string name="nocaps_t">Sin mayúsculas automáticas</string>
+    <string name="nocaps_d">Las correcciones y predicciones dejan de añadir mayúsculas que no escribiste (tu Shift no se toca)</string>
     <string name="punctuation_t">Puntuación semifinal en 9 teclas</string>
     <string name="punctuation_d">Página numérica: ，。 → , . y teclas + − × ÷</string>
 

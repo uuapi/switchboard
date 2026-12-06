@@ -54,10 +54,11 @@ Gboard 是 Android 上最强的输入法之一，但大量能力被 Google 的�
 |---|---|---|---|
 | 📋 **剪贴板** | 历史条数 / 保存天数解除限制 | DexKit 定位 → 改写 `ContentProvider#query` | [GboardHook](#参考文献) [KeyFlux](#参考文献) |
 | 📋 **剪贴板** | 敏感信息保护（OTP / 卡号 / 密码框内容不入历史） | `insert` 拦截 + 输入框类型判定 | [KeyFlux](#参考文献) |
-| 🚩 **Flag 引擎** | 100+ 服务端灰度开关预设（AI 写作 / Rambler 语音 / 多语言 / Emoji Kitchen / 禁遥测 / 圆角键帽 / 词学习…）+ 自定义 flag | DexKit 四路特征定位泛型读取器，按名改写返回值 | [KeyFlux](#参考文献) [FuckGboard](#参考文献) |
+| 🚩 **Flag 引擎** | 300+ 服务端灰度开关预设 / 20 组（AI 写作 / Rambler 语音 / 语音听写 / 多语言 / Emoji Kitchen / 表情与贴纸 / 预测与纠错 / 编辑与工具栏 / 禁遥测 / 圆角键帽 / 词学习…）+ 自定义 flag | DexKit 四路特征定位泛型读取器，按名改写返回值 | [KeyFlux](#参考文献) [FuckGboard](#参考文献) [Flag Atlas](#参考文献) |
 | 🎨 **外观** | AMOLED 纯黑背景（深色模式） | 框架 `TypedArray.getColor` 改写 | [material-expressive-black](#参考文献) |
 | 🎨 **外观** | 候选栏 emoji 100% 不透明 | `AutoCenterScaleTextView#onDraw` | [FuckGboard](#参考文献) |
 | ⌨️ **输入** | 密码框显示完整全键盘 | before 阶段改写 `EditorInfo.inputType` | [ForceGboardInputType](#参考文献) |
+| ⌨️ **输入** | 禁止自动大写（纠错/候选词不再替你加大写，Shift 输入不动） | 框架层 `InputConnection` 全套改写 + Shift 跟踪（Android 12+） | [gboard-nocaps](#参考文献) |
 | ⌨️ **输入** | 中文九键数字页半角标点（`，。`→`,.`、标点栏→`+ − × ÷`，键面同步） | 键盘状态位 + `commitText` 双路拦截 + 键面标签改写 | [gboardtweak](#参考文献) |
 | 🌐 **译词** | 候选词下方叠加译文（12 组离线词典、构词回退、DP 分词组合、语法修正、用户词表导入） | `SoftKeyDef` 签名匹配 + 纯离线词典管线 + 绘制 | [gboard-gloss](#参考文献) |
 | 🔤 **双拼** | 键帽声/韵母提示（6 方案、动态提示、主字母隐藏/字号、分号键、emoji 联想） | `SoftKeyView` overlay + composing 跟踪 | [shuangpin-hints](#参考文献) [fcitx/libime](#参考文献) |
@@ -236,6 +237,8 @@ Switchboard 站在以下项目的肩膀上，特此致谢：
 | [13] | [m4mental/gboard-RGB-studio](https://github.com/m4mental/gboard-RGB-studio) | 灯效/键帽流光/恢复主题思路（该子系统已于 v0.5.0 移除，保留致谢） |
 | [14] | [fcitx/libime](https://github.com/fcitx/libime) (LGPL-2.1) | 双拼方案数据（`shuangpindata.h`） |
 | [15] | CC-CEDICT · JMdict · FreeDict | 离线词典数据源（经 gboard-gloss 预处理） |
+| [16] | [lewisdoesstuff/gboard-nocaps](https://github.com/lewisdoesstuff/gboard-nocaps) (MIT) | 禁止自动大写：`InputConnection` 改写规则、Shift/纠错判定 |
+| [17] | [stupidgiraffe/gboard-flag-atlas](https://github.com/stupidgiraffe/gboard-flag-atlas) (注释 CC BY 4.0) | 691 条 Gboard flag 标识符与分类，v0.6.0 起作为预设表扩充来源 |
 
 ## 许可证
 

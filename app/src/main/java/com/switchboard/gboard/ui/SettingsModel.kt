@@ -89,10 +89,14 @@ object SettingsModel {
             Item.Switch("flag_metered_downloads", R.string.flag_metered_t, R.string.flag_metered_d),
             Item.Switch("flag_privacy", R.string.flag_privacy_t, R.string.flag_privacy_d),
             Item.Switch("flag_rambler", R.string.flag_rambler_t, R.string.flag_rambler_d),
+            Item.Switch("flag_voice", R.string.flag_voice_t, R.string.flag_voice_d),
             Item.Switch("flag_rounded_keys", R.string.flag_rounded_t, R.string.flag_rounded_d),
             Item.Switch("flag_word_learning", R.string.flag_word_learning_t, R.string.flag_word_learning_d),
+            Item.Switch("flag_predict", R.string.flag_predict_t, R.string.flag_predict_d),
             Item.Switch("flag_inline_suggestions", R.string.flag_inline_t, R.string.flag_inline_d),
             Item.Switch("flag_tflite", R.string.flag_tflite_t, R.string.flag_tflite_d),
+            Item.Switch("flag_emoji_expr", R.string.flag_emoji_expr_t, R.string.flag_emoji_expr_d),
+            Item.Switch("flag_editing", R.string.flag_editing_t, R.string.flag_editing_d),
             Item.Switch("flag_clipboard_chips", R.string.flag_chips_t, R.string.flag_chips_d),
             Item.Text("custom_flags_json", R.string.custom_flags_t, R.string.custom_flags_d, "", multiline = true),
         )),
@@ -102,6 +106,7 @@ object SettingsModel {
         )),
         Section(title = R.string.sec_input, icon = Icons.Filled.Keyboard, items = listOf(
             Item.Switch("password_keyboard_enabled", R.string.password_keyboard_t, R.string.password_keyboard_d),
+            Item.Switch("nocaps_enabled", R.string.nocaps_t, R.string.nocaps_d),
             Item.Switch("punctuation_enabled", R.string.punctuation_t, R.string.punctuation_d, true),
         )),
         Section(title = R.string.sec_gloss, icon = Icons.Filled.GTranslate, items = listOf(

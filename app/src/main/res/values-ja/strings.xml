@@ -85,6 +85,14 @@
     <string name="flag_tflite_d">ニューラル予測の高速化</string>
     <string name="flag_chips_t">クリップボードチップ</string>
     <string name="flag_chips_d">上の解放機能と相互排他</string>
+    <string name="flag_voice_t">音声入力の拡張</string>
+    <string name="flag_voice_d">音声ツールバー・音声フォーカス・端末側認識フォールバックなど 23 項目</string>
+    <string name="flag_predict_t">予測と訂正の拡張</string>
+    <string name="flag_predict_d">ニューラル復号・連絡先バイアス・インライン候補など 32 項目</string>
+    <string name="flag_emoji_expr_t">絵文字と表現の拡張</string>
+    <string name="flag_emoji_expr_d">Emoji Kitchen ブラウズ・動的ステッカー・GIF 検索など 42 項目</string>
+    <string name="flag_editing_t">編集とツールバーの拡張</string>
+    <string name="flag_editing_d">クリップボード履歴拡張・トップバー調整・スーパーアイコンなど 15 項目</string>
     <string name="custom_flags_t">カスタム flag（JSON）</string>
     <string name="custom_flags_d">例: [{\"name\":\"enable_x\",\"type\":\"bool\",\"value\":\"true\"}]</string>
 
@@ -95,6 +103,8 @@
 
     <string name="password_keyboard_t">パスワード欄フルキーボード</string>
     <string name="password_keyboard_d">⚠ 注意: Gboard がパスワードを記録する可能性</string>
+    <string name="nocaps_t">自動大文字化を禁止</string>
+    <string name="nocaps_d">訂正や候補タップで勝手に大文字にしない（Shift で打った大文字はそのまま）</string>
     <string name="punctuation_t">9 キー半角句読点</string>
     <string name="punctuation_d">数字ページ: ，。 → , .、＋−×÷ キー</string>
 

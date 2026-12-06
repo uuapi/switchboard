@@ -166,6 +166,7 @@ object Config {
     val amoledEnabled get() = bool("amoled_enabled", false)
     val emojiAlphaEnabled get() = bool("emoji_alpha_enabled", true)
     val passwordKeyboardEnabled get() = bool("password_keyboard_enabled", false)
+    val nocapsEnabled get() = bool("nocaps_enabled", false)
     val punctuationEnabled get() = bool("punctuation_enabled", true)
     val glossEnabled get() = bool("gloss_enabled", false)
     val shuangpinEnabled get() = bool("shuangpin_enabled", false)

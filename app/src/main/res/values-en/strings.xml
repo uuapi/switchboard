@@ -85,6 +85,14 @@
     <string name="flag_tflite_d">Neural prediction acceleration</string>
     <string name="flag_chips_t">Clipboard action chips</string>
     <string name="flag_chips_d">Mutually exclusive with the unlock above</string>
+    <string name="flag_voice_t">Voice and dictation</string>
+    <string name="flag_voice_d">Dictation toolbar, audio focus, on-device fallback — 23 flags</string>
+    <string name="flag_predict_t">Predictions and corrections</string>
+    <string name="flag_predict_d">Neural decoding, contact biasing, inline suggestions — 32 flags</string>
+    <string name="flag_emoji_expr_t">Emoji and expression</string>
+    <string name="flag_emoji_expr_d">Emoji Kitchen browse, dynamic stickers, GIF search — 42 flags</string>
+    <string name="flag_editing_t">Editing and toolbar</string>
+    <string name="flag_editing_d">Extended clipboard history, top-bar customization, super icons — 15 flags</string>
     <string name="custom_flags_t">Custom flags (JSON)</string>
     <string name="custom_flags_d">e.g. [{\"name\":\"enable_x\",\"type\":\"bool\",\"value\":\"true\"}]</string>
 
@@ -95,6 +103,8 @@
 
     <string name="password_keyboard_t">Full keyboard in password fields</string>
     <string name="password_keyboard_d">⚠ Security trade-off: Gboard may record passwords</string>
+    <string name="nocaps_t">No auto-capitals</string>
+    <string name="nocaps_d">Corrections and tapped predictions stop adding capitals you did not type (your Shift stays untouched)</string>
     <string name="punctuation_t">9-key halfwidth punctuation</string>
     <string name="punctuation_d">Digit page: ，。 → , . and + − × ÷ keys</string>
 

@@ -90,6 +90,14 @@
     <string name="flag_tflite_d">神经网络预测加速引擎</string>
     <string name="flag_chips_t">剪贴板操作 Chips</string>
     <string name="flag_chips_d">与上方限制解除互斥</string>
+    <string name="flag_voice_t">语音听写增强</string>
+    <string name="flag_voice_d">听写工具栏、音频焦点、端侧识别回退等 23 项</string>
+    <string name="flag_predict_t">预测与纠错扩展</string>
+    <string name="flag_predict_d">神经解码、联系人偏置、内联联想等 32 项</string>
+    <string name="flag_emoji_expr_t">表情与 Emoji 扩展</string>
+    <string name="flag_emoji_expr_d">Emoji Kitchen 浏览、动态贴纸、GIF 搜索等 42 项</string>
+    <string name="flag_editing_t">编辑与工具栏扩展</string>
+    <string name="flag_editing_d">剪贴板历史扩展、顶栏自定义、超级图标等 15 项</string>
     <string name="custom_flags_t">自定义 Flag (JSON)</string>
     <string name="custom_flags_d">示例: [{\"name\":\"enable_x\",\"type\":\"bool\",\"value\":\"true\"}]</string>
 
@@ -102,6 +110,8 @@
     <!-- 输入 -->
     <string name="password_keyboard_t">密码框完整键盘</string>
     <string name="password_keyboard_d">⚠ 密码框也显示全键盘，存在被记录的安全权衡</string>
+    <string name="nocaps_t">禁止自动大写</string>
+    <string name="nocaps_d">Gboard 纠错与候选词不再替你加大写（Shift 打的大写不动）</string>
     <string name="punctuation_t">九键半角标点</string>
     <string name="punctuation_d">中文九键数字页逗号/句号输出半角并显示 +−×÷</string>
 
