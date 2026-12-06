@@ -28,8 +28,6 @@
     <string name="sec_input">Entrada</string>
     <string name="sec_gloss">Glosa de candidatos</string>
     <string name="sec_shuangpin">Pistas de shuangpin</string>
-    <string name="sec_misc">Varios</string>
-    <string name="sec_diagnostics">Diagnóstico</string>
     <string name="tab_settings">Funciones</string>
     <string name="tab_diagnostics">Diagnóstico</string>
 
@@ -147,7 +145,6 @@
     <string name="diag_logs_d">Los resultados por subsistema van a los logs de LSPosed y logcat. En tu PC:</string>
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">Copiar</string>
-    <string name="act_copied">Copiado</string>
     <string name="credit_note">Switchboard integra GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints · 100% local</string>
     <string name="chip_all">Todos</string>
     <string name="chip_service">Servicio</string>

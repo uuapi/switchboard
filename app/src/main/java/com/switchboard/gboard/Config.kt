@@ -129,20 +129,6 @@ object Config {
         return def
     }
 
-    fun long(key: String, def: Long): Long {
-        val sp = prefs
-        if (sp != null && daemonHasData()) try {
-            if (sp.contains(key)) {
-                val v = sp.getLong(key, def)
-                remember(key, 'l', v)
-                return v
-            }
-        } catch (_: Throwable) {
-        }
-        mem[key]?.let { it.toLongOrNull()?.let { v -> return v } }
-        return def
-    }
-
     fun str(key: String, def: String): String {
         val sp = prefs
         if (sp != null && daemonHasData()) try {
@@ -172,23 +158,13 @@ object Config {
     val shuangpinEnabled get() = bool("shuangpin_enabled", false)
     val verboseLog get() = bool("verbose_log", false)
 
-    // Flag 引擎预设组
-    val flagAi get() = bool("flag_ai", false)
-    val flagGrammar get() = bool("flag_grammar", false)
-    val flagMultilingual get() = bool("flag_multilingual", false)
-    val flagFloating get() = bool("flag_floating", false)
-    val flagEmojiKitchen get() = bool("flag_emoji_kitchen", false)
-    val flagAccessPoint get() = bool("flag_access_point", false)
-    val flagMeteredDownloads get() = bool("flag_metered_downloads", false)
-    val flagPrivacy get() = bool("flag_privacy", false)
+    // Flag 引擎预设组：组开关统一由 FlagEngine.groupEnabled() 动态读取 flag_<key>，
+    // 只有需要跨功能判断的几项在这里显式暴露。
     val flagRambler get() = bool("flag_rambler", false)
     val flagWritingTools get() = bool("flag_writing_tools", false)
     val flagWritingToolsV2 get() = bool("flag_writing_tools_v2", false)
     val flagAllKeyboards get() = bool("flag_all_keyboards", true)
-    val flagRoundedKeys get() = bool("flag_rounded_keys", false)
     val flagWordLearning get() = bool("flag_word_learning", false)
-    val flagInlineSuggestions get() = bool("flag_inline_suggestions", false)
-    val flagTflite get() = bool("flag_tflite", false)
     val flagClipboardChips get() = bool("flag_clipboard_chips", false)
     val writingBackend get() = str("writing_backend", "astrea") // cloud | aicore | astrea
 
@@ -202,7 +178,6 @@ object Config {
     // 双拼
     val shuangpinSize get() = int("shuangpin_size", 10)
     val shuangpinDynamic get() = bool("shuangpin_dynamic", true)
-    val shuangpinInitialsBelow get() = bool("shuangpin_initials_below", false)
     val shuangpinBlankLetters get() = bool("shuangpin_blank_letters", false)
     val shuangpinLetterSize get() = int("shuangpin_letter_size", 0) // 0 = 不改
     val shuangpinSemicolon get() = bool("shuangpin_semicolon", false)

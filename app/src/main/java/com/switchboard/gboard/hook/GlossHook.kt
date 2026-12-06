@@ -102,8 +102,9 @@ object GlossHook {
                     }
                 }
                 val s = state[v]
-                if (s?.gloss != null && (chain.getArg(0) as Canvas) != null) {
-                    drawCachedGloss(v, chain.getArg(0) as Canvas)
+                val canvas = chain.getArg(0) as? Canvas
+                if (s?.gloss != null && canvas != null) {
+                    drawCachedGloss(v, canvas)
                 }
             }
             result
@@ -238,17 +239,6 @@ object GlossHook {
         }
     }
 
-    /** 行内最左可见 SoftKeyView = Gboard 首候选 */
-    private fun isFirstCandidate(v: View): Boolean {
-        val p = v.parent as? ViewGroup ?: return false
-        for (i in 0 until p.childCount) {
-            val c = p.getChildAt(i)
-            if (c.visibility != View.VISIBLE) continue
-            if (!c.javaClass.name.endsWith("SoftKeyView")) continue
-            return c == v
-        }
-        return false
-    }
 
     private fun resolveIsCandidate(v: View): Boolean {
         state[v]?.isCandidate?.let { return it }
@@ -295,16 +285,6 @@ object GlossHook {
 
         showBannerOnce(v)
         runCatching { v.invalidate() }
-    }
-
-    private fun clearGloss(v: View) {
-        state[v]?.let {
-            if (it.gloss != null || it.word != null) {
-                it.word = null
-                it.gloss = null
-                v.invalidate()
-            }
-        }
     }
 
     /** 60% alpha 灰色次级标签画在键底部 */

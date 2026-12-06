@@ -57,7 +57,6 @@
         "enable_grammar_checker": true,
         "enable_on_device_proofread": true,
         "enable_llm_based_grammar_checker": true,
-        "enable_writing_tools_cooperative_mode": true,
         "enable_text_conversion": true,
         "enable_highlight_voice_reconversion_composing_text": true,
         "nga_enable_undo_delete": true,
@@ -277,7 +276,7 @@
       }
     },
     {
-      "key": "inline",
+      "key": "inline_suggestions",
       "flags": {
         "enable_inline_suggestions_on_decoder_side": true,
         "enable_multiword_predictions_as_inline_from_crank_cifg": true

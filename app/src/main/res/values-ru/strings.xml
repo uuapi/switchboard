@@ -28,8 +28,6 @@
     <string name="sec_input">Ввод</string>
     <string name="sec_gloss">Перевод кандидатов</string>
     <string name="sec_shuangpin">Подсказки шуанпинь</string>
-    <string name="sec_misc">Прочее</string>
-    <string name="sec_diagnostics">Диагностика</string>
     <string name="tab_settings">Функции</string>
     <string name="tab_diagnostics">Диагностика</string>
 
@@ -147,7 +145,6 @@
     <string name="diag_logs_d">Результаты установки подсистем — в логах LSPosed и logcat. На ПК выполните:</string>
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">Копировать</string>
-    <string name="act_copied">Скопировано</string>
     <string name="credit_note">Switchboard объединяет GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints · 100% локально</string>
     <string name="chip_all">Все</string>
     <string name="chip_service">Сервис</string>

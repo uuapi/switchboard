@@ -12,8 +12,8 @@ android {
         applicationId = "com.switchboard.gboard"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "0.6.0"
+        versionCode = 14
+        versionName = "0.6.1"
     }
 
     signingConfigs {
@@ -33,7 +33,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            isShrinkResources = false
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // 有 CI 密钥库时用它（跨构建稳定签名），否则退回 debug 签名兜底
             signingConfig = if (System.getenv("SWITCHBOARD_KEYSTORE") != null) {
@@ -49,10 +49,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         buildConfig = true
         compose = true
@@ -62,6 +58,14 @@ android {
         resources {
             merges += "META-INF/xposed/*"
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        // @StringRes 等注解目前只作用于构造参数；显式声明以免升级 Kotlin 后语义漂移
+        freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
 }
 

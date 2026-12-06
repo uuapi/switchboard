@@ -30,8 +30,6 @@
     <string name="sec_input">输入</string>
     <string name="sec_gloss">候选词译词</string>
     <string name="sec_shuangpin">双拼提示</string>
-    <string name="sec_misc">其他</string>
-    <string name="sec_diagnostics">状态诊断</string>
     <string name="tab_settings">功能开关</string>
     <string name="tab_diagnostics">诊断</string>
 
@@ -158,7 +156,6 @@
     <string name="diag_logs_d">注入成败逐子系统输出到 LSPosed 日志与 logcat。复制命令后在电脑执行：</string>
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">复制</string>
-    <string name="act_copied">已复制</string>
     <string name="credit_note">Switchboard 整合自 GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints · 100% 本地</string>
     <string name="chip_all">全部</string>
     <string name="chip_service">服务</string>

@@ -128,9 +128,11 @@ class MainActivity : ComponentActivity() {
     private val cacheFile by lazy { java.io.File(filesDir, "switchboard_cache.json") }
     private var cacheObj = org.json.JSONObject()
 
+    /** daemon 是否持有真实配置：App 每次 write 都会打 pref_sync_time 戳，daemon 重启丢失后归零 */
     private fun daemonHasData(): Boolean = runCatching {
-        service?.getRemotePreferences(Config.PREF_GROUP)?.getLong("pref_sync_time", 0L)
-    }.getOrDefault(0L) ?: 0L > 0L
+        val prefs = service?.getRemotePreferences(Config.PREF_GROUP)
+        (prefs?.getLong("pref_sync_time", 0L) ?: 0L) > 0L
+    }.getOrDefault(false)
 
     private fun loadAppCache() {
         cacheObj = runCatching {
@@ -145,15 +147,22 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun remoteOrDefault(item: Item, prefs: android.content.SharedPreferences): Any = when (item) {
-        is Item.Switch -> if (prefs.contains(item.key)) prefs.getBoolean(item.key, item.def)
-        else cacheObj.opt(item.key) as? Boolean ?: item.def
-        is Item.Num -> if (prefs.contains(item.key)) prefs.getInt(item.key, item.def)
-        else cacheObj.opt(item.key) as? Int ?: item.def
-        is Item.Text -> if (prefs.contains(item.key)) prefs.getString(item.key, item.def) ?: item.def
-        else cacheObj.opt(item.key) as? String ?: item.def
-        is Item.Choice -> if (prefs.contains(item.key)) prefs.getString(item.key, item.def) ?: item.def
-        else cacheObj.opt(item.key) as? String ?: item.def
+    /**
+     * 读配置：daemon 有数据时以 remote preferences 为准，否则回退到 App 侧镜像
+     * （Vector 的 contains() 对未设置键也返回 true，所以必须靠 pref_sync_time 判断）。
+     */
+    private fun remoteOrDefault(item: Item, prefs: android.content.SharedPreferences): Any {
+        val live = daemonHasData()
+        return when (item) {
+            is Item.Switch -> if (live && prefs.contains(item.key)) prefs.getBoolean(item.key, item.def)
+            else cacheObj.opt(item.key) as? Boolean ?: item.def
+            is Item.Num -> if (live && prefs.contains(item.key)) prefs.getInt(item.key, item.def)
+            else cacheObj.opt(item.key) as? Int ?: item.def
+            is Item.Text -> if (live && prefs.contains(item.key)) prefs.getString(item.key, item.def) ?: item.def
+            else cacheObj.opt(item.key) as? String ?: item.def
+            is Item.Choice -> if (live && prefs.contains(item.key)) prefs.getString(item.key, item.def) ?: item.def
+            else cacheObj.opt(item.key) as? String ?: item.def
+        }
     }
 
     private fun loadAll() {

@@ -28,8 +28,7 @@ object Glossary {
         lateinit var b: ByteArray
         lateinit var off: IntArray
         var n = 0
-        var src: String? = null
-    }
+        }
 
     private val cache = HashMap<String, D>()
     private val missing = HashSet<String>()
@@ -46,13 +45,6 @@ object Glossary {
     var glossaryUser = 0
         private set
 
-    private val PRONOUNS = arrayOf(
-        "我们", "你们", "他们", "她们", "它们", "咱们",
-        "我", "你", "他", "她", "它", "您", "咱",
-    )
-    private const val WEAK_HEAD =
-        "的了吗呢吧啊哦嗯着过和与或及在有是不没很还就都也又再把被让给对从上到一二三四五六七八九十百千万亿横纵正反大小高低长短"
-
     @Synchronized
     fun get(opener: Opener, s: String, t: String): D? {
         val k = "${s}_$t"
@@ -62,14 +54,12 @@ object Glossary {
             try {
                 opener.open("dicts/$k.tsv.gz").use { raw ->
                     val d = parse(GZIPInputStream(BufferedInputStream(raw, 65536), 65536))
-                    d.src = "$k.tsv.gz"
                     cache[k] = d
                     d
                 }
             } catch (gzFail: Throwable) {
                 opener.open("dicts/$k.tsv").use { raw ->
                     val d = parse(BufferedInputStream(raw, 65536))
-                    d.src = "$k.tsv"
                     cache[k] = d
                     d
                 }
@@ -104,9 +94,6 @@ object Glossary {
         }
     }
 
-    fun has(opener: Opener, s: String, t: String): Boolean = get(opener, s, t) != null
-    fun size(opener: Opener, s: String, t: String): Int = get(opener, s, t)?.n ?: 0
-    fun loadedVia(opener: Opener, s: String, t: String): String? = get(opener, s, t)?.src
 
     @Synchronized
     fun loadGlossary(opener: Opener?, userTsv: String?) {
@@ -221,18 +208,6 @@ object Glossary {
             return if (head.isEmpty()) null else "$head…"
         }
         return s.substring(0, maxChars).trim()
-    }
-
-    private fun stripLeadingPronoun(key: String): String? {
-        for (p in PRONOUNS) {
-            if (key.startsWith(p) && key.length > p.length) return key.substring(p.length)
-        }
-        return null
-    }
-
-    private fun isWeakHeadChar(key: String?): Boolean {
-        if (key.isNullOrEmpty()) return true
-        return WEAK_HEAD.indexOf(key[0]) >= 0
     }
 
     // ---- 短语引擎：整词 → 可能补语 → DP 分词 + 组合 ----
@@ -490,16 +465,8 @@ object Glossary {
             .replace("where at", "where").replace("where go", "where to go")
         r = Grammar.fix(r, key) ?: return null
         if (r.length > 30) return null
-        composedFlag = true
         return r
     }
-
-    @Volatile
-    private var composedFlag = false
-    private val composed = HashSet<String>()
-
-    fun wasComposed(word: String?, tgt: String): Boolean =
-        word != null && composed.contains(word.trim() + "\t" + tgt)
 
     private fun findFlex(d: D, key: String, cjk: Boolean): String? {
         val r = findWhole(d, key, cjk)
@@ -536,7 +503,6 @@ object Glossary {
         }
     }
 
-    fun detectPrimary(w: String): String? = detect(w).firstOrNull()
 
     private fun pivotKey(g: String): String {
         var s = g.split(";", ",")[0].trim().lowercase(Locale.ROOT)
@@ -574,7 +540,6 @@ object Glossary {
             }
         }
 
-        composedFlag = false
         val srcs = detect(word)
         if (srcs.size == 2 && srcs[0] == "zh" && tgt == "en") {
             val z = get(opener, "zh", "en")
@@ -611,17 +576,7 @@ object Glossary {
                 }
             }
         }
-        if (composedFlag && result != null) composed.add(ck)
-        if (result != null && !composedFlag &&
-            !isCjkKey(srcs.firstOrNull() ?: "") && word.indexOf(' ') > 0
-        ) composed.add(ck)
-        if (composed.size > 4096) composed.clear()
         transCache[ck] = result ?: NONE
         return result
-    }
-
-    @Synchronized
-    fun clearTransCache() {
-        transCache.clear()
     }
 }

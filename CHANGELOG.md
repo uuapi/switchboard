@@ -2,6 +2,40 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [v0.6.1] — 清理死代码与失效配置
+
+### 移除
+- **死代码**：`Config` 里 12 个无人调用的 flag 组 getter 与 `long()` 访问器；
+  `Glossary` 的 `has` / `size` / `loadedVia` / `wasComposed` / `detectPrimary` /
+  `clearTransCache` 及配套的 `PRONOUNS` / `WEAK_HEAD` / `composed` 私有成员（−43 行）；
+  `GlossHook` 的 `isFirstCandidate` / `clearGloss`（−21 行）
+- **死字符串**：`sec_diagnostics`、`act_copied`（5 语言同步）
+
+### 修复
+- **App 侧镜像回退从未接线**：`daemonHasData()` 定义了却没人调用，`remoteOrDefault()`
+  只看 `prefs.contains()`——而 Vector 对未设置键也返回 true，设备重启后 UI 会显示默认值
+  而不是上次配置。现在按 `pref_sync_time` 判断，真正回退到 App 侧镜像。
+- **`inline` 预设组不可达**：JSON 组键 `inline` 拼出的是 `flag_inline`，设置页写的却是
+  `flag_inline_suggestions`；组键改为 `inline_suggestions`，既有开关生效（+2 条 flag）。
+- **`flag_writing_tools_v2` 默认值不一致**：设置页默认显示「开」，hook 侧默认却是关；
+  统一为关（与「默认值保守」原则一致）。
+- 去掉 `enable_writing_tools_cooperative_mode` 在 `grammar` / `writing_core` 两组的重复。
+- `GlossHook` 的 `dispatchDraw` 里 `as Canvas` 强转改为安全转换。
+
+### 整理
+- 「其他」分区唯一项「用户词表」并入「译词」分区，设置分区 8 → 7
+
+### 工程
+- `isShrinkResources = true`（配合 R8 继续瘦身）
+- `kotlinOptions.jvmTarget` 弃用 DSL → `kotlin.compilerOptions`，并显式声明
+  `-Xannotation-default-target=param-property`，消除 7 条构建警告
+- CI：push 不再触发全量构建——PR 只跑单测 + debug，打 `v*` tag 才 release 并发版，
+  签名凭据也只在 tag 构建时拉取
+- `update.json` 从 v0.4.0 更新到 v0.6.1；`compat-report.json` 清掉扫描器已不再定义的
+  `latin_ime` / `latinime_startinput` 锚点
+- 新增 `compat-test/check_settings.py`：不编译即可校验「预设组 ↔ 设置开关」映射、跨组重名、
+  以及设置页与 hook 侧默认值是否一致（本轮修的三个失配都能被它拦住）
+
 ## [v0.6.0] — 整合：Flag 预设扩容 + 禁止自动大写
 
 ### 新增
@@ -35,7 +69,7 @@
   注入提示开关（`AppHooks` 的启动 Toast），以及溢出菜单里对应 4 个入口。
 
 ### 变更
-- 设置项从 58 项减到 41 项（开关 42 → 32），分区从 10 个减到 9 个；
+- 设置项从 58 项减到 41 项（开关 42 → 32），分区从 9 个减到 8 个；
   「其他」分区仅保留用户词表导入。
 - 作用域改由用户在 LSPosed 中勾选；改动生效方式改为「划掉 Gboard / 重启设备」。
 - 文案 5 语言同步删减（181 → 132 条，键集仍完全一致），模块描述与致谢同步更新。

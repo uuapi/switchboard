@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.0",
-  "versionCode": 7,
-  "zipUrl": "https://github.com/uuapi/switchboard/releases/download/v0.4.0/app-release.apk",
+  "version": "v0.6.1",
+  "versionCode": 14,
+  "zipUrl": "https://github.com/uuapi/switchboard/releases/download/v0.6.1/app-release.apk",
   "changelog": "https://raw.githubusercontent.com/uuapi/switchboard/main/CHANGELOG.md"
 }

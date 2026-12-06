@@ -5,7 +5,6 @@ import com.switchboard.gboard.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Abc
 import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.GTranslate
 import androidx.compose.material.icons.filled.Keyboard
@@ -75,7 +74,7 @@ object SettingsModel {
             Item.Switch("flag_ai", R.string.flag_ai_t, R.string.flag_ai_d),
             Item.Switch("flag_grammar", R.string.flag_grammar_t, R.string.flag_grammar_d),
             Item.Switch("flag_writing_tools", R.string.flag_writing_tools_t, R.string.flag_writing_tools_d),
-            Item.Switch("flag_writing_tools_v2", R.string.flag_writing_tools_v2_t, R.string.flag_writing_tools_v2_d, true),
+            Item.Switch("flag_writing_tools_v2", R.string.flag_writing_tools_v2_t, R.string.flag_writing_tools_v2_d),
             Item.Switch("flag_all_keyboards", R.string.flag_all_keyboards_t, R.string.flag_all_keyboards_d, true),
             Item.Choice("writing_backend", R.string.writing_backend_t, listOf(
                 "cloud" to R.string.backend_cloud,
@@ -114,6 +113,7 @@ object SettingsModel {
             Item.Text("gloss_target_lang", R.string.gloss_target_t, R.string.gloss_target_d, "zh"),
             Item.Num("gloss_size", R.string.gloss_size_t, R.string.gloss_size_d, 11),
             Item.Switch("gloss_banner", R.string.gloss_banner_t, R.string.gloss_banner_d),
+            Item.Text("user_glossary", R.string.user_glossary_t, R.string.user_glossary_d, "", multiline = true),
         )),
         Section(title = R.string.sec_shuangpin, icon = Icons.Filled.Abc, items = listOf(
             Item.Switch("shuangpin_enabled", R.string.shuangpin_t, R.string.shuangpin_d),
@@ -123,9 +123,6 @@ object SettingsModel {
             Item.Num("shuangpin_letter_size", R.string.shuangpin_letter_size_t, R.string.shuangpin_letter_size_d),
             Item.Switch("shuangpin_semicolon", R.string.shuangpin_semicolon_t, R.string.shuangpin_semicolon_d),
             Item.Switch("emoji_suggest_enabled", R.string.emoji_suggest_t, R.string.emoji_suggest_d),
-        )),
-        Section(title = R.string.sec_misc, icon = Icons.Filled.Extension, items = listOf(
-            Item.Text("user_glossary", R.string.user_glossary_t, R.string.user_glossary_d, "", multiline = true),
         )),
     )
 

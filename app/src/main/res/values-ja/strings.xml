@@ -28,8 +28,6 @@
     <string name="sec_input">入力</string>
     <string name="sec_gloss">候補対訳</string>
     <string name="sec_shuangpin">双拼ガイド</string>
-    <string name="sec_misc">その他</string>
-    <string name="sec_diagnostics">診断</string>
     <string name="tab_settings">機能</string>
     <string name="tab_diagnostics">診断</string>
 
@@ -147,7 +145,6 @@
     <string name="diag_logs_d">サブシステム別のインストール結果は LSPosed ログと logcat へ。PC で実行:</string>
     <string name="diag_logs_cmd">adb logcat -s Switchboard</string>
     <string name="act_copy">コピー</string>
-    <string name="act_copied">コピーしました</string>
     <string name="credit_note">Switchboard は GboardHook / KeyFlux / FuckGboard / material-expressive-black / ForceGboardInputType / gboardtweak / gboard-gloss / shuangpin-hints の統合 · 100% ローカル</string>
     <string name="chip_all">すべて</string>
     <string name="chip_service">サービス</string>
